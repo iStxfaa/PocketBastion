@@ -108,7 +108,7 @@ cargo build --release --all-features
 
 ### ADB Child Process
 
-Use `adb shell device_config get activity_manager max_phantom_processes` to validate after running a command from below
+Run a command from below, then validate with `adb shell device_config get activity_manager max_phantom_processes`
 
 #### Android 12 (or fallback max limit)
 ```sh
