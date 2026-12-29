@@ -13,9 +13,9 @@ A comprehensive guide to self-hosting a tiny, resilient home lab node on Android
 * [Prerequesites](#prerequesites)
 * [Requirements](#requirements)
   + [Setup](#setup)
+    - [Boot](#boot)
     - [Repositories](#repositories)
     - [Storage](#storage)
-    - [Boot](#boot)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
@@ -41,6 +41,20 @@ A comprehensive guide to self-hosting a tiny, resilient home lab node on Android
 
 ### Setup
 
+#### Boot
+
+Add this boot scripts in `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
+
+* **[KnopDroid](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid)** _(`~/.termux/boot/knopdroid`)_
+* **[HealthChecks](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthcheck)** _(`~/.termux/boot/healthchecks`)_
+* **[VPN](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn)** _(`~/.termux/boot/vpn`)_
+
+Allow the execution of the service starters
+```bash
+chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,vpn}
+```
+
+
 #### Repositories
 
 Pick your prefered zones for repo mirrors.
@@ -48,6 +62,7 @@ Pick your prefered zones for repo mirrors.
 ```bash
 termux-change-repo
 ```
+
 
 #### Storage
 
@@ -57,37 +72,6 @@ Optionally, mount your device storage into a directory at `~/storage/` _(`/data/
 termux-setup-storage
 ```
 
-#### Boot
-
-Optionally, add any boot script `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
-
-**KnopDroid** _~/.termux/boot/knopdroid` _(`/data/data/com.termux/files/home/.termux/boot/knopdroid`)_
-```bash
-#!/data/data/com.termux/files/usr/bin/bash
-set -euo pipefail
-
-export PREFIX="/data/data/com.termux/files/usr"
-export HOME="/data/data/com.termux/files/home"
-export PATH="$PREFIX/bin:$PREFIX/bin/applets:$PATH"
-export SVDIR="${SERVICES:-$PREFIX/var/service}"
-
-echo "[knopdroid » boot] Running KnopDroid's Daemon"
-
-# Let network/VPN settle before anything binds
-sleep 15
-
-# Keep CPU awake; don't fail boot if unavailable
-termux-wake-lock >/dev/null 2>&1 || true
-
-# Ensure the runit supervisor is running (safe if termux-services already started it)
-if ! pgrep -x runsvdir >/dev/null 2>&1; then
-    runsvdir "$SVDIR" >/dev/null 2>&1 &
-fi
-
-# Enable knopdroid. SSHD stays ephemeral (knock-gated).
-sv-enable knopdroid >/dev/null 2>&1 || true
-sv up knopdroid
-```
 
 ### Packages
 
@@ -135,7 +119,6 @@ adb shell device_config put activity_manager max_phantom_processes 2147483647
 ```sh
 adb shell "settings put global settings_enable_monitor_phantom_procs false"
 ```
-
 
 
 <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
