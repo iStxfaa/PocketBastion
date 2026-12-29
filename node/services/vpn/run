@@ -1,0 +1,20 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+exec 2>&1
+
+source "$(dirname "$0")/.env"
+
+echo "[vpn » run] Starting NetBird"
+
+termux-wake-lock
+
+exec proot-distro login "$CONTAINER" --user "$USER" --isolated -- \
+  /usr/bin/env -i \
+  PATH="/home/$USER/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+  HOME="/home/$USER" \
+  USER="$USER" \
+  LANG=C.UTF-8 \
+  NB_USE_NETSTACK_MODE=true \
+  NB_ENABLE_LOCAL_FORWARDING=true \
+  netbird service run --log-file console
