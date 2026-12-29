@@ -2,76 +2,64 @@
 
 # PocketBastion - Node
 
-Turn a spare Android phone into a UPS-backed, cellular-ready Termux home lab node—SSH, services, tunnels, and hardening.
+Turn a spare Android phone into a battery-backed, cellular-ready Termux home lab node: SSH, services, tunnels and hardening.
 
 ## Description
-A comprehensive guide to self-hosting a tiny, resilient home lab node on Android with Termux. It covers battery/UPS-style power habits, cellular failover/mobile data, SSH access, persistent background services, reverse tunnels, and basic security hardening.
+A guide to self-hosting a tiny, resilient home lab node on Android with Termux. It covers battery/UPS-style power habits, cellular failover/mobile data, SSH access, persistent background services, reverse tunnels and basic security hardening.
 
 ## Table of Contents
 
 * [Suggestions](#suggestions)
-* [Prerequesites](#prerequesites)
+* [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
-    - [Boot](#boot)
     - [Repositories](#repositories)
     - [Storage](#storage)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
-* [Proofs](#proofs)
+  + [Boot](#boot)
+* [Proof of Concept](#proof-of-concept)
+* [Troubleshoot](#troubleshoot)
+  + [ADB Child Process](#adb-child-process)
 
 ---
 
 ## Suggestions
 
 > [!TIP]
-> Fully wipe and format the mobile device data completely for a clean startup. <br />
-> Unbloat and degooglize the dedicated node with a custom ROM as [LineageOS](https://lineageos.org/) or [GrapheneOS](https://grapheneos.org/). <br />
-> Turn on "Disable child process restrictions" on Developer Settings (#adb-child-process) then ensure.  <br />
-> Disable battery optimization and set them to "Unrestricted" for Termux and Termux:Boot.
+> Back up your data, then fully wipe the device for a clean startup. <br />
+> Debloat and de-Google the dedicated node with a custom ROM such as [LineageOS](https://lineageos.org/) or [GrapheneOS](https://grapheneos.org/).
 
-## Prerequesites
+## Prerequisites
 
 > Android 9+ mobile device. <br />
-> [Termux](https://termux.dev/en/) and [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot). <br />
+> "Disable child process restrictions" enabled from Developer Options (you may check #adb-child-process). <br />
+> [Termux](https://termux.dev/en/) and [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot), installed from the same source. <br />
+> Battery usage set to "Unrestricted" for both apps. <br />
 > A lot of patience.
 
 ## Requirements
 
+Set up the environment before running any workload.
+
 ### Setup
-
-#### Boot
-
-Add this boot scripts in `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
-
-* **[KnopDroid](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid)** _(`~/.termux/boot/knopdroid`)_
-* **[HealthChecks](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthcheck)** _(`~/.termux/boot/healthchecks`)_
-* **[VPN](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn)** _(`~/.termux/boot/vpn`)_
-
-Allow the execution of the service starters
-```bash
-chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,vpn}
-```
-
 
 #### Repositories
 
-Pick your prefered zones for repo mirrors.
+Pick your preferred mirrors.
 
 ```bash
 termux-change-repo
 ```
 
-
 #### Storage
 
-Optionally, mount your device storage into a directory at `~/storage/` _(`/data/data/com.termux/files/home/storage/`)_
+Optionally, give Termux access to shared storage at `~/storage/` _(`/data/data/com.termux/files/home/storage/`)_
 
 ```bash
 termux-setup-storage
 ```
-
 
 ### Packages
 
@@ -86,8 +74,7 @@ pkg update && pkg upgrade -y
 
 * Termux Essentials:
 ```bash
-pkg install termux-auth termux-services
-pkg install tmux
+pkg install openssh termux-auth termux-services tmux
 ```
 
 * Termux Containers:
@@ -95,9 +82,25 @@ pkg install tmux
 pkg install proot-distro
 ```
 
-* [SSHDroid](https://github.com/iStxfaa/SSHDroid): 
+* [SSHDroid](https://github.com/iStxfaa/SSHDroid)
 ```bash
-cargo build --release --all-features
+pkg install git rust clang make perl openssl
+git clone https://github.com/iStxfaa/SSHDroid
+cd SSHDroid
+cargo build --release -p knopdroid,passwdroid,sshd-watchdroid
+```
+
+### Boot
+
+Open Termux:Boot once, then add these scripts to `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
+
+* **[KnopDroid](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid)** _(`~/.termux/boot/knopdroid`)_
+* **[HealthChecks](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthcheck)** _(`~/.termux/boot/healthcheck`)_
+* **[VPN](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn)** _(`~/.termux/boot/vpn`)_
+
+Make them executable, then reboot to test:
+```bash
+chmod u+x ~/.termux/boot/{knopdroid,healthcheck,vpn}
 ```
 
 ## Proof of Concept
@@ -108,17 +111,21 @@ cargo build --release --all-features
 
 ### ADB Child Process
 
-Run a command from below, then validate with `adb shell device_config get activity_manager max_phantom_processes`
+Android 12+ can kill Termux's background processes. On Android 14+, try **Developer options → Disable child process restrictions** first. Otherwise, run the commands for your version from a computer with ADB.
 
-#### Android 12 (or fallback max limit)
+#### Android 12
 ```sh
+adb shell device_config set_sync_disabled_for_tests persistent
 adb shell device_config put activity_manager max_phantom_processes 2147483647
+adb shell device_config get activity_manager max_phantom_processes
 ```
 
-#### Android 12L–13+
+The first command also stops Android from syncing other remote configuration.
+
+#### Android 12L and 13+
 ```sh
-adb shell "settings put global settings_enable_monitor_phantom_procs false"
+adb shell settings put global settings_enable_monitor_phantom_procs false
+adb shell settings get global settings_enable_monitor_phantom_procs
 ```
-
 
 <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
