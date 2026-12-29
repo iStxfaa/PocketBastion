@@ -1,0 +1,24 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+export PREFIX="/data/data/com.termux/files/usr"
+export HOME="/data/data/com.termux/files/home"
+export PATH="$PREFIX/bin:$PREFIX/bin/applets:$PATH"
+export SVDIR="${SERVICES:-$PREFIX/var/service}"
+
+echo "[knopdroid » boot] Running KnopDroid's Daemon"
+
+# Let network/VPN settle before anything binds
+sleep 15
+
+# Keep CPU awake; don't fail boot if unavailable
+termux-wake-lock >/dev/null 2>&1 || true
+
+# Ensure the runit supervisor is running (safe if termux-services already started it)
+if ! pgrep -x runsvdir >/dev/null 2>&1; then
+    runsvdir "$SVDIR" >/dev/null 2>&1 &
+fi
+
+# Enable knopdroid. SSHD stays ephemeral (knock-gated).
+sv-enable knopdroid >/dev/null 2>&1 || true
+sv up knopdroid
