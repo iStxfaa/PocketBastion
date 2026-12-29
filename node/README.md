@@ -29,7 +29,8 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 
 > [!TIP]
 > Back up your data, then fully wipe the device for a clean startup. <br />
-> Debloat and de-Google the dedicated node with a custom ROM such as [LineageOS](https://lineageos.org/) or [GrapheneOS](https://grapheneos.org/).
+> Debloat and de-Google the dedicated node with a custom ROM such as [LineageOS](https://lineageos.org/) or [GrapheneOS](https://grapheneos.org/). <br />
+> If your device supports charging control, set a limit of around 80%.
 
 ## Prerequisites
 
