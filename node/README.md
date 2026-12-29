@@ -76,6 +76,9 @@ pkg update && pkg upgrade -y
 * Termux Essentials:
 ```bash
 pkg install openssh termux-auth termux-services tmux
+
+# Optional Remote Access
+pkg install openssh
 ```
 
 * Termux Containers:
