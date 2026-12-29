@@ -100,7 +100,7 @@ Open Termux:Boot once, then add these scripts to `~/.termux/boot/` _(`/data/data
 
 Make them executable, then reboot to test:
 ```bash
-chmod u+x ~/.termux/boot/{knopdroid,healthcheck,vpn}
+chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,vpn}
 ```
 
 ## Proof of Concept
