@@ -76,9 +76,7 @@ One device, three operating modes `Desktop`, `Server` or `Hybrid`.
 
 ### Rootless
 
-No root required for the base setup. Root only buys you hardware-accelerated VMs and real container isolation.
-
-#### Workloads
+No root is required for the base setup. Root is only needed for hardware-accelerated VMs and real container isolation, and only where the kernel supports them. Workloads run in these ways:
 
 #### Native
 
@@ -93,6 +91,16 @@ No root required for the base setup. Root only buys you hardware-accelerated VMs
 
 * Terminal-only _(`qemu-system-aarch64-headless`)_ [RECOMMENDED]
 * VMs with a DE/WM over X11 _(`qemu-system-aarch64`, from `x11-repo`)_
+
+<br /> <div align="center">
+
+| Workload | Performance | Isolation |
+| --- | :-: | :-: |
+| Native | _Best_ | _None_ |
+| Containers | _Reduced_ | _None to rely on_ |
+| Virtual Machines | _Slowest_ | _Strongest_ |
+
+</div>
 
 <br />
 
