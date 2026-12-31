@@ -160,6 +160,8 @@ To share files between the device _("linked" at `/data/data/com.termux/files/hom
 termux-setup-storage
 ```
 
+<br />
+
 ### Packages
 
 #### Updating
