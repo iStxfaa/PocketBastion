@@ -99,9 +99,6 @@ pkg update && pkg upgrade -y
 * Termux Essentials:
 ```bash
 pkg install tmux netcat-openbsd
-
-# Optional Remote Access
-pkg install openssh
 ```
 
 * Termux Containers:
@@ -114,14 +111,22 @@ pkg install proot-distro udocker
 pkg install qemu-system-aarch64-headless
 ```
 
-* [SSHDroid](https://github.com/iStxfaa/SSHDroid)
+* Optional Remote Access:
+
+[SSHDroid](https://github.com/iStxfaa/SSHDroid) [RECOMMENDED]
 ```bash
-pkg install git rust clang make perl openssl
+pkg install git rust clang make perl openssl openssh
 git clone https://github.com/iStxfaa/SSHDroid
 cd SSHDroid
 cargo build --release -p knopdroid,passwdroid,sshd-watchdroid
 ```
 
+[OpenSSH](https://openssh.org/)
+```bash
+pkg install openssh
+```
+
+<br />
 
 ## Proof of Concept
 
