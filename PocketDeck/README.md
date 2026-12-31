@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# PocketBastion - Deck
+# PocketDeck
 
 Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3, Xfce or LXQt.
 
@@ -8,40 +8,52 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3
 
 * [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
-* [Setup](#setup)
-* [Packages](#packages)
-* [Terminals](#terminals)
+* [Requirements](#requirements)
+  + [Setup](#setup)
+  + [Packages](#packages)
+    - [Updating](#updating)
+    - [Terminals](#terminals)
 * [Desktop](#desktop)
 * [Launcher](#launcher)
 * [Troubleshoot](#troubleshoot)
 
 ---
 
+<br />
+
 ## Suggestions
 
 > [!TIP]
 > A keyboard, mouse and external display make a big difference but are optional. <br />
 
+<br />
+
 ## Prerequisites
 
 > [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) app (nightly APK). <br />
 
-## Setup
+<br />
+
+## Requirements
+
+Satisfying PocketDeck dependencies by
+
+### Setup
 
 ```bash
-termux-change-repo
-termux-setup-storage   # optional
 pkg update && pkg upgrade -y
 ```
 
-## Packages
+### Packages
 
+#### Updating
+
+* Full system upgrade:
 ```bash
-pkg install x11-repo
-pkg install termux-x11-nightly dbus pulseaudio
+pkg update && pkg upgrade -y
 ```
 
-## Terminals
+#### Terminals
 
 Pick one or more.
 
@@ -121,6 +133,8 @@ Then run `deck xfce`, `deck lxqt` or `deck i3`, and `deck stop` when you're done
 > [!NOTE]
 > Audio uses anonymous TCP on `127.0.0.1`, so other apps on the phone can reach it. Remove the `PULSE_SERVER` and `pactl` lines if you don't want that.
 
+<br />
+
 ## Troubleshoot
 
 ### Black screen
@@ -131,8 +145,5 @@ Add `-legacy-drawing` after `:1`. If colours look swapped, try `-force-bgra`.
 
 If you start `deck` while Termux is in the background, grant Termux "Display over other apps".
 
-### Android kills the desktop
 
-On Android 14+, try **Developer options → Disable child process restrictions**. For other versions, see the ADB steps in the Node guide.
-
-<p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
