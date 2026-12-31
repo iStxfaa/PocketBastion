@@ -16,6 +16,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
+    - [Termux:Boot](#termux-boot)
   + [Boot](#boot)
     - [VPN](#vpn)
     - [Health Checks](#health-checks)
@@ -48,7 +49,9 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 
 ### Setup
 
-Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
+#### Termux Boot
+
+* Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
 
 <br />
 
