@@ -1,4 +1,4 @@
-<a id="top"></a>
+<a id="pocketdroid-top"></a>
 
 # PocketDroid
 
@@ -219,4 +219,4 @@ adb shell settings put global settings_enable_monitor_phantom_procs false
 adb shell settings get global settings_enable_monitor_phantom_procs
 ```
 
-<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br /> <p align="right">(<a href="#pocketdroid-top">&uarr; Back to top</a>)</p>
