@@ -2,30 +2,46 @@
 
 # PocketLab - Boot
 
-Service booter will run your service starter scripts on first boot automatically.
+Termux:Boot runs the `services` script after every reboot, and it runs your service starters.
 
 ## Directory
 
 `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
 
+```text
+~/.termux/boot/
+├── services
+└── services.d/
+    ├── vpn
+    ├── healthchecks
+    └── knopdroid # or sshd
+```
+
 ## Scripts
 
 ### Services
 
-`~/.termux/boot/services`
+`~/.termux/boot/services` takes a wake lock, starts `termux-services`, then runs each executable file in `services.d/` in alphabetical order. A failed starter doesn't stop the others.
 
-### Services Folder
+### Starters
 
-### VPN
+| Starter | Path |
+| --- | --- |
+| VPN | `~/.termux/boot/services.d/vpn` |
+| Health Checks | `~/.termux/boot/services.d/healthchecks` |
+| Remote Access | `~/.termux/boot/services.d/knopdroid` or `~/.termux/boot/services.d/sshd` |
 
-`~/.termux/boot/services.d/vpn`
+Each starter only needs to bring its service up:
 
-### Health Checks
+```sh
+#!/data/data/com.termux/files/usr/bin/sh
+sv up vpn
+```
 
-`~/.termux/boot/services.d/healthchecks`
+Make every script executable:
 
-### Remote Access
-
-`~/.termux/boot/services.d/knopdroid` or `~/.termuxboot/services.d/sshd`
+```bash
+chmod u+x ~/.termux/boot/services ~/.termux/boot/services.d/*
+```
 
 <br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
