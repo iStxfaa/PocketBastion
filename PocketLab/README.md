@@ -39,7 +39,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 ## Prerequisites
 
 > [!IMPORTANT]
-> [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot), from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) installed from the same source as Termux. <br />
+> [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot) from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) installed from the same source as Termux. <br />
 > Battery optimization set to "unrestricted" for the Termux:Boot Application too.
 
 <br />
