@@ -1,4 +1,4 @@
-<a id="top"></a>
+<a id="pocketdeck-top"></a>
 
 # PocketDeck
 
@@ -151,4 +151,4 @@ Add `-legacy-drawing` after `:1`. If colours look swapped, try `-force-bgra`.
 If you start `pocketdeck` while Termux is in the background, grant Termux "Display over other apps".
 
 
-<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br /> <p align="right">(<a href="#pocketdeck-top">&uarr; Back to top</a>)</p>
