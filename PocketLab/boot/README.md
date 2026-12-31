@@ -2,7 +2,7 @@
 
 # PocketLab - Boot
 
-Run scripts on first boot automatically.
+Service booter will run your service starter scripts on first boot automatically.
 
 ## Directory
 
@@ -10,16 +10,22 @@ Run scripts on first boot automatically.
 
 ## Scripts
 
+### Services
+
+`~/.termux/boot/services`
+
+### Services Folder
+
 ### VPN
 
-`~/.termux/boot/vpn`
+`~/.termux/boot/services.d/vpn`
 
 ### Health Checks
 
-`~/.termux/boot/healthchecks`
+`~/.termux/boot/services.d/healthchecks`
 
 ### Remote Access
 
-`~/.termux/boot/knopdroid` or `~/.termux/boot/sshd`
+`~/.termux/boot/services.d/knopdroid` or `~/.termuxboot/services.d/sshd`
 
 <br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
