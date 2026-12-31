@@ -20,12 +20,10 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
   + [Setup](#setup)
     - [Termux:Boot](#termux-boot)
   + [Boot](#boot)
-    - [VPN](#vpn-starter)
-    - [Health Checks](#health-checks-starter)
-    - [Remote Access](#remote-access-starter)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
+  + [Containers](#containers)
   + [Services](#services)
     - [VPN](#vpn)
     - [Health Checks](#health-checks-bundle)
@@ -78,7 +76,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 ### Boot
 
-Make the boot scripts directory then add the scripts into it _(`~/.termux/boot/`)_
+One script starts every enabled service after a reboot _(`~/.termux/boot/services`)_
 
 ```bash
 set -euo pipefail
@@ -98,26 +96,6 @@ REMOTE_ACCESS="knopdroid"
 curl -fSLo "$BOOT_DIR/$REMOTE_ACCESS" "$BASE_URL/$REMOTE_ACCESS"
 chmod u+x "$BOOT_DIR/$REMOTE_ACCESS"
 ```
-
-#### VPN Starter
-
-Turns on the VPN's service and ensures properly works at boot.
-
-* _Get the [**VPN Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/vpn)_
-
-#### Health Checks Starter
-
-Runs chron schedules to ensure the proper working of the services.
-
-* _Get the [**Health Checks Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/healthchecks)_
-
-#### Remote Access Starter
-
-Turns on either KnopDroid's [RECOMMENDED] or SSHD's service and ensures properly works at boot.
-
-* _Get the [**KnopDroid Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/knopdroid)_
-or
-* _Get the [**SSHD Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/sshd)_
 
 <br />
 
