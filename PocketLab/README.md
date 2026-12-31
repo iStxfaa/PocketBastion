@@ -18,13 +18,17 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
   + [Setup](#setup)
     - [Termux:Boot](#termux-boot)
   + [Boot](#boot)
-    - [VPN](#vpn)
-    - [Health Checks](#health-checks)
-    - [Remote Access](#remote-access)
+    - [VPN](#vpn-starter)
+    - [Health Checks](#health-checks-starter)
+    - [Remote Access](#remote-access-starter)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
-* [Proof of Concept](#proof-of-concept)
+  + [Services](#services)
+    - [VPN](#vpn)
+    - [Health Checks](#health-checks-bundle)
+    - [Remote Access](#remote-access-bundle)
+* [Proof of Concept](#proof-of-concept-bundle)
 
 ---
 
@@ -63,30 +67,48 @@ Make the boot scripts directory then add the scripts into it _(`~/.termux/boot/`
 mkdir -p /data/data/com.termux/files/home/.termux/boot/
 ```
 
-#### VPN
+#### VPN Starter
 
 Turns on the VPN's service and ensures properly works at boot.
 
-* _Paste the [**VPN script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/vpn) into `~/.termux/boot/vpn`_
+* _Get the [**VPN Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/vpn)_
 
-#### Health Checks
+```bash
+set -euo pipefail
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/vpn https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/vpn
+chmod u+x /data/data/com.termux/files/home/.termux/boot/vpn
+```
+
+#### Health Checks Starter
 
 Runs chron schedules to ensure the proper working of the services.
 
-* _Paste the [**Health Checks script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/healthchecks) into `~/.termux/boot/healthchecks`_
+* _Get the [**Health Checks Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/healthchecks)_
 
-#### Remote Access
+```bash
+set -euo pipefail
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/healthchecks https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/healthchecks
+chmod u+x /data/data/com.termux/files/home/.termux/boot/healthchecks
+```
+
+#### Remote Access Starter
 
 Turns on either KnopDroid's [RECOMMENDED] or SSHD's service and ensures properly works at boot.
 
-* _Paste the [**KnopDroid script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/knopdroid) into `~/.termux/boot/knopdroid`_
-* _Paste the [**SSHD script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/sshd) into `~/.termux/boot/sshd`_
+* _Get the [**KnopDroid Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/knopdroid)_
 
-Make them executable, then reboot to test:
 ```bash
-chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,sshd,healthcheck,vpn}
+set -euo pipefail
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/knopdroid https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/knopdroid
+chmod u+x /data/data/com.termux/files/home/.termux/boot/knopdroid
 ```
 
+* _Get the [**SSHD Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/sshd)_
+```bash
+set -euo pipefail
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/sshd https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/sshd
+chmod u+x /data/data/com.termux/files/home/.termux/boot/sshd
+```
 <br />
 
 ### Packages
@@ -128,6 +150,86 @@ cargo build --release -p knopdroid,passwdroid,sshd-watchdroid
 [OpenSSH](https://openssh.org/)
 ```bash
 pkg install openssh
+```
+
+<br />
+
+### Services
+
+Make the services directory then add the bundles into it _(`$PREFIX/var/services/`)_
+
+```bash
+mkdir -p /data/data/com.termux/files/usr/var/services/
+```
+
+#### VPN Bundle
+
+* _Get the [**VPN Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/healthchecks)_
+
+```bash
+set -euo pipefail
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/vpn/"
+curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/.env.example
+curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/run
+curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/finish
+chmod u+x /data/data/com.termux/files/usr/var/service/vpn/{run,finish}
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/vpn/log/"
+ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/vpn/log/run"
+```
+
+#### Health Checks Bundle
+
+Smartly fixes and restarts down or broken services that their own service wont detect.
+
+* _Get the [**Health Checks Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/healthchecks)_
+
+```bash
+set -euo pipefail
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/healthchecks/"
+curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/.env.example
+curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/run
+curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/finish
+chmod u+x /data/data/com.termux/files/usr/var/service/healthchecks/{run,finish}
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/healthchecks/log/"
+ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/healthchecks/log/run"
+```
+
+#### Remote Access Bundle
+
+Ensures KnopDroid's and SSHD's process are working correctly permanently.
+
+* _Get the [**KnopDroid Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/knopdroid)_
+
+```bash
+set -euo pipefail
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/knopdroid/"
+curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/.env.example
+curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/run
+curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/finish
+chmod u+x /data/data/com.termux/files/usr/var/service/knopdroid/{run,finish}
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/knopdroid/log/"
+ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/knopdroid/log/run"
+```
+
+* _Get the [**SSHD Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)_
+
+```bash
+set -euo pipefail
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/sshd/"
+curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/.env.example
+curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/run
+curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/finish
+chmod u+x /data/data/com.termux/files/usr/var/service/sshd/{run,finish}
+
+mkdir -p "/data/data/com.termux/files/usr/var/service/sshd/log/"
+ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/sshd/log/run"
 ```
 
 <br />
