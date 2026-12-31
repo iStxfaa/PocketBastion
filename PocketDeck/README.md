@@ -17,8 +17,8 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
-    - [Terminals](#terminals)
     - [Desktops](#desktops)
+    - [Terminals](#terminals)
 * [Troubleshoot](#troubleshoot)
 
 ---
@@ -46,19 +46,14 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
 
 #### Termux X11
 
-* Install the previously downloaded `termux-x11-default-release.apk` then open it once.
-
-<br />
-
-> [!NOTE]
-> Audio uses anonymous TCP on `127.0.0.1`, so other apps on the phone can reach it. <br />
-> Remove the `PULSE_SERVER` and `pactl` lines if you don't want that.
+* _Install the previously downloaded `termux-x11-default-release.apk` then open it once._
 
 #### Launcher
 
-* _Paste the [**Launcher script**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketDeck/pocketdeck) into `$PREFIX/bin/pocketdeck`_
+* _Get the [**Launcher**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketDeck/pocketdeck)._
 
 ```bash
+curl -Lo /data/data/com.termux/files/usr/bin/pocketdeck https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketDeck/pocketdeck
 chmod u+x /data/data/com.termux/files/usr/bin/pocketdeck
 ```
 
@@ -78,30 +73,6 @@ pkg update && pkg upgrade -y
 ```bash
 pkg install x11-repo termux-x11-nightly
 ```
-
-#### Terminals
-
-Pick one or more.
-
-* [Alacritty](https://alacritty.org/): _A fast, GPU-accelerated terminal._
-
-```bash
-pkg install alacritty
-```
-
-* [Ghostty](https://ghostty.org/): _A modern GPU-accelerated terminal. It may not start without working graphics acceleration._
-
-```bash
-pkg install ghostty
-```
-
-* [Aterm](https://aterm.io/): _A very light X11 terminal for low-end devices._
-
-```bash
-pkg install aterm
-```
-
-<br />
 
 ### Desktops
 
@@ -141,6 +112,30 @@ pkg install i3 i3status dmenu
 | i3 | _Keyboard-driven tiling_ | _Highest_ |
 
 </div>
+
+#### Terminals
+
+Pick one or more.
+
+* [Alacritty](https://alacritty.org/) - _A fast, GPU-accelerated terminal._
+
+```bash
+pkg install alacritty
+```
+
+* [Ghostty](https://ghostty.org/) - _A modern GPU-accelerated terminal. It may not start without working graphics acceleration._
+
+```bash
+pkg install ghostty
+```
+
+* [Aterm](https://aterm.io/) - _A very light X11 terminal for low-end devices._
+
+```bash
+pkg install aterm
+```
+
+<br />
 
 <br />
 
