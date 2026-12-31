@@ -10,20 +10,15 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 ## Table of Contents
 
-* [Features](#features)
 * [Limitations](#limitations)
-* [Modes](#modes)
+* [Features](#features)
+  + [Rootless](#rootless)
+  + [Modes](#modes)
+* [Setups](#setups)
   + [Deck](#deck)
   + [Lab](#lab)
 
 ---
-
-## Features
-
-* **No root required** for the base setup.
-* **Desktop:** i3, Xfce or LXQt through Termux:X11.
-* **Server:** SSH, persistent services, VPN access and reverse tunnels.
-* **Three ways to run workloads:** native, PRoot containers and QEMU virtual machines.
 
 ## Limitations
 
@@ -31,11 +26,43 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 > These environments are experimental. Expect bugs and missing or outdated packages. <br />
 > Most of Android devices use an outdated linux kernel, a VPN is required rather than recommended if online.
 
-## Modes
+
+## Features
+
+### Rootless
+
+No root required for the base setup
+
+#### Workloading
+
+**Native**
+
+**Containers**
+
+* UDocker's user-space docker containers _(`udocker`)_
+* PRoot's user-space environment _(`proot-distro`)_
+
+**Virtual Machines**
+
+* Terminal only _(`qemu-system-aarch64-headless`)_ [RECOMMENDED]
+* VM's with DE and WM using X11 _(`qemu-system-aarch64`)_
+
+
+### Modes
+
+One device, three operationg modes
+
+* **Desktop:** i3, Xfce or LXQt through Termux:X11.
+* **Server:** SSH, persistent services, VPN access and reverse tunnels.
+* **Hybrid:** Run udocker ephemeral or casual containers safely (as possible) wihtin your tiny desktop
+
+
+## Setups
 
 ### Deck
 
 Turn your phone into a Linux "deck" with [PocketDeck](https://github.com/iStxfaa/PocketDroid/tree/main/PocketDeck).
+
 
 ### Lab
 
