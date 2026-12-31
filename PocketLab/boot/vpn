@@ -8,9 +8,6 @@ export SVDIR="${SERVICES:-$PREFIX/var/service}"
 
 echo "[vpn » boot] Running VPN's Daemon"
 
-# Let network/VPN settle before anything binds
-sleep 15
-
 # Keep CPU awake; don't fail boot if unavailable
 termux-wake-lock >/dev/null 2>&1 || true
 
