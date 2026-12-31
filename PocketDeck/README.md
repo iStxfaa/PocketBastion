@@ -54,8 +54,11 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
 
 ```bash
 set -euo pipefail
-curl -fSLo /data/data/com.termux/files/usr/bin/pocketdeck https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketDeck/pocketdeck
-chmod u+x /data/data/com.termux/files/usr/bin/pocketdeck
+
+PREFIX="/data/data/com.termux/files/usr"
+BIN="$PREFIX/bin/pocketdeck"
+curl -fSLo "$BIN" "https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketDeck/pocketdeck"
+chmod u+x "$BIN"
 ```
 
 <br />
