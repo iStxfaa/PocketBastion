@@ -178,7 +178,9 @@ pkg update && pkg upgrade -y
 pkg install termux-auth termux-services
 ```
 
-#### Post-Install
+<br />
+
+### Post-Install
 * Set a strong password
 ```bash
 passwd
