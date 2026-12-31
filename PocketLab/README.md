@@ -5,7 +5,10 @@
 Turn a spare Android phone into a battery-backed, cellular-ready Termux home lab node: SSH, services, tunnels and hardening.
 
 ## Description
+
 A guide to self-hosting a tiny, resilient home lab node on Android with Termux. It covers battery/UPS-style power habits, cellular failover/mobile data, SSH access, persistent background services, reverse tunnels and basic security hardening.
+
+<br />
 
 ## Table of Contents
 
@@ -21,12 +24,17 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
     - [Updating](#updating)
     - [Installing](#installing)
 * [Proof of Concept](#proof-of-concept)
+
 ---
+
+<br />
 
 ## Suggestions
 
 > [!TIP]
 > Always run on tmux sessions to prevent getting terminated.
+
+<br />
 
 ## Prerequisites
 
@@ -34,11 +42,15 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 > [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot), from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) installed from the same source as Termux. <br />
 > Battery optimization set to "unrestricted" for the Termux:Boot Application too.
 
+<br />
+
 ## Requirements
 
 ### Setup
 
 Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
+
+<br />
 
 ### Boot
 
