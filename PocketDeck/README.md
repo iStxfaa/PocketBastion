@@ -8,6 +8,7 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
 
 ## Table of Contents
 
+* [License](#license)
 * [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
@@ -22,6 +23,12 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
 * [Troubleshoot](#troubleshoot)
 
 ---
+
+<br />
+
+## License
+
+Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://github.com/iStxfaa/PocketDroid/blob/main/LICENSE) for more information.
 
 <br />
 
