@@ -37,7 +37,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 
 ## License
 
-Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) for more information.
+Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://github.com/iStxfaa/PocketDroid/LICENSE) for more information.
 
 <br />
 
