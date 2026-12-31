@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 exec 2>&1
 
-echo "[finish] NetBird exited: code=${1:-?} signal=${2:-?}"
+echo "[vpn » finish] NetBird exited: code=${1:-?} signal=${2:-?}"
 
 if pkill -f 'netbird service run'; then
   sleep 2
