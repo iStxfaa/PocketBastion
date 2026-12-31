@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+exec 2>&1
+
+echo "[finish] NetBird exited: code=${1:-?} signal=${2:-?}"
+
+if pkill -f 'netbird service run'; then
+  sleep 2
+  pkill -9 -f 'netbird service run' && echo "[finish] Had to force kill"
+fi
+
+# Avoid a tight restart loop
+sleep 3
+
+exit 0
