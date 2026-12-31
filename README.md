@@ -60,6 +60,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 > Android 7+ (arm64 device recommended). <br />
 > "Disable child process restrictions" enabled from Developer Options _(you may want to check #troubleshooting)_. <br />
 > [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app) [RECOMMENDED] or [F-Droid](https://f-droid.org/es/packages/com.termux/) _(**NO** Play Store_).  <br />
+> Battery optimization set to "unrestricted" for the Termux Application. <br />
 > A lot of patience.
 
 <br />
