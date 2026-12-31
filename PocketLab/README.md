@@ -84,6 +84,7 @@ Make them executable, then reboot to test:
 chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,sshd,healthcheck,vpn}
 ```
 
+<br />
 
 ### Packages
 
