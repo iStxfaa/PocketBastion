@@ -24,6 +24,12 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
     - [Native](#native)
     - [Containers](#containers)
     - [Virtual Machines](#virtual-machines)
+* [Requirements](#requirements)
+  + [Setup](#setup)
+    - [Termux](#termux)
+    - [Repositories](#repositories)
+  + [Packages](#packages)
+    - [Updating](#updating)
 * [Setups](#setups)
   + [Deck](#deck)
   + [Lab](#lab)
@@ -59,7 +65,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 > [!IMPORTANT]
 > Android 7+ (arm64 device recommended). <br />
 > "Disable child process restrictions" enabled from Developer Options _(you may want to check #troubleshooting)_. <br />
-> [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app) [RECOMMENDED] or [F-Droid](https://f-droid.org/es/packages/com.termux/) _(**NO** Play Store_).  <br />
+> [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux/) _(**NO** Play Store_).  <br />
 > Battery optimization set to "unrestricted" for the Termux Application. <br />
 > A lot of patience.
 
@@ -118,6 +124,35 @@ No root is required for the base setup. Root is only needed for hardware-acceler
 | Virtual Machines | _Slowest_ | _Strongest_ |
 
 </div>
+
+<br />
+
+## Requirements
+
+Set up the environment before running any workload.
+
+### Setup
+
+#### Termux
+
+Install the previously downloaded `termux-app_vX.Y.Z+github-debug_universal.apk` _(GitHub)_ or `com.termux_X.apk` _(F-Droid)_ then open it.
+
+#### Repositories
+
+Pick your preferred mirrors.
+
+```bash
+termux-change-repo
+```
+
+### Packages
+
+#### Updating
+
+* Full system upgrade:
+```bash
+pkg update && pkg upgrade -y
+```
 
 <br />
 
