@@ -11,12 +11,20 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 ## Table of Contents
 
 * [Limitations](#limitations)
+* [Requirements](#requirements)
 * [Features](#features)
-  + [Rootless](#rootless)
   + [Modes](#modes)
+    - [Desktop](#desktop)
+    - [Server](#server)
+    - [Hybrid](#hybrid)
+  + [Rootless](#rootless)
+    - [Native](#native)
+    - [Containers](#containers)
+    - [Virtual Machines](#virtual-machines)
 * [Setups](#setups)
   + [Deck](#deck)
   + [Lab](#lab)
+
 
 ---
 
@@ -24,37 +32,60 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 > [!WARNING]
 > These environments are experimental. Expect bugs and missing or outdated packages. <br />
-> Most of Android devices use an outdated linux kernel, a VPN is required rather than recommended if online.
+> Many Android devices ship an outdated Linux kernel. If the device is online, a VPN is required, not recommended: keep services behind WireGuard/Tailscale and never expose ports directly. A VPN reduces exposure — it does not patch the kernel.
+
+Also worth knowing before you commit a device to this:
+
+* **Android fights long-running workloads.** Android 12+ kills "phantom" background processes; Doze and vendor battery optimizers suspend the rest. Exclude Termux from battery optimization, hold a wakelock (`termux-wake-lock`), and follow the phantom-process workaround in PocketLab.
+* **VMs are slow without KVM.** Rootless QEMU uses TCG software emulation. Hardware acceleration (pKVM/AVF) requires root or the system Terminal on supported devices.
+* **User-space containers are not a security boundary.** No namespaces or cgroups without root — don't run untrusted workloads in udocker or PRoot.
+
+
+## Requirements
+
+* Android 7+ (arm64 device recommended)
+* [Termux](https://github.com/termux/termux-app) from F-Droid or GitHub — **not** the Play Store build
+* Deck only: the [Termux:X11](https://github.com/termux/termux-x11) APK plus `pkg i x11-repo && pkg i termux-x11-nightly`
 
 
 ## Features
 
-### Rootless
-
-No root required for the base setup
-
-#### Workloading
-
-**Native**
-
-**Containers**
-
-* UDocker's user-space docker containers _(`udocker`)_
-* PRoot's user-space environment _(`proot-distro`)_
-
-**Virtual Machines**
-
-* Terminal only _(`qemu-system-aarch64-headless`)_ [RECOMMENDED]
-* VM's with DE and WM using X11 _(`qemu-system-aarch64`)_
-
-
 ### Modes
 
-One device, three operationg modes
+One device, three operating modes:
 
-* **Desktop:** i3, Xfce or LXQt through Termux:X11.
-* **Server:** SSH, persistent services, VPN access and reverse tunnels.
-* **Hybrid:** Run udocker ephemeral or casual containers safely (as possible) wihtin your tiny desktop
+#### Desktop
+
+i3, Xfce or LXQt through Termux:X11.
+
+#### Server
+
+SSH, persistent services, VPN access and reverse tunnels. High ports only without root.
+
+#### Hybrid
+
+ephemeral or casual udocker containers alongside your tiny desktop — as safely as user space allows.
+
+
+### Rootless
+
+No root required for the base setup. Root only buys you hardware-accelerated VMs and real container isolation.
+
+#### Workloads
+
+#### Native
+
+* Termux packages running directly on Android's kernel. Fastest option, smallest package selection.
+
+#### Containers
+
+* udocker — Docker/OCI containers in user space, no daemon _(`udocker`)_
+* proot-distro — chroot-like Linux distro environments via PRoot _(`proot-distro`)_
+
+#### Virtual Machines
+
+* Terminal-only _(`qemu-system-aarch64-headless`)_ [RECOMMENDED]
+* VMs with a DE/WM over X11 _(`qemu-system-aarch64`, from `x11-repo`)_
 
 
 ## Setups
@@ -62,7 +93,6 @@ One device, three operationg modes
 ### Deck
 
 Turn your phone into a Linux "deck" with [PocketDeck](https://github.com/iStxfaa/PocketDroid/tree/main/PocketDeck).
-
 
 ### Lab
 
