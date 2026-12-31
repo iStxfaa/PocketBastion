@@ -73,17 +73,20 @@ Make the boot scripts directory then add the scripts into it _(`~/.termux/boot/`
 ```bash
 set -euo pipefail
 
-mkdir -p "/data/data/com.termux/files/home/.termux/boot/"
 BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot"
-HOME="/data/data/com.termux/files/home"
-BOOT_DIR="$HOME/.termux/boot"
+BOOT_DIR="/data/data/com.termux/files/home/.termux/boot"
 mkdir -p "$BOOT_DIR"
 
-# Pick one or more: vpn healthchecks knopdroid sshd
-for script in vpn healthchecks knopdroid; do
+# Core boot scripts
+for script in vpn healthchecks; do
   curl -fSLo "$BOOT_DIR/$script" "$BASE_URL/$script"
   chmod u+x "$BOOT_DIR/$script"
 done
+
+# Remote access — set to "knopdroid" [RECOMMENDED] or "sshd"
+REMOTE_ACCESS="knopdroid"
+curl -fSLo "$BOOT_DIR/$REMOTE_ACCESS" "$BASE_URL/$REMOTE_ACCESS"
+chmod u+x "$BOOT_DIR/$REMOTE_ACCESS"
 ```
 
 #### VPN Starter
@@ -158,14 +161,12 @@ Make the service's bundles directories then add the bundles into it _(`$PREFIX/v
 ```bash
 set -euo pipefail
 
-mkdir -p "/data/data/com.termux/files/usr/var/log/sv/" "/data/data/com.termux/files/usr/var/service/"
 BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services"
-PREFIX="/data/data/com.termux/files/usr"
-SV_DIR="$PREFIX/var/service"
-LOG_DIR="$PREFIX/var/log/sv"
+SV_DIR="$/data/data/com.termux/files/usr/var/service"
+LOG_DIR="/data/data/com.termux/files/usr/var/log/sv"
 
-# Pick one or more: vpn healthchecks knopdroid sshd
-for svc in vpn healthchecks knopdroid; do
+# Install all four service bundles
+for svc in vpn healthchecks knopdroid sshd; do
   dir="$SV_DIR/$svc"
   mkdir -p "$dir/log" "$LOG_DIR/$svc"
 
@@ -180,6 +181,23 @@ for svc in vpn healthchecks knopdroid; do
   ln -sf "$PREFIX/share/termux-services/svlogger" "$dir/log/run"
   ln -sfn "$LOG_DIR/$svc" "$dir/logs"
 done
+
+# Enable only one remote-access service ("knopdroid" [RECOMMENDED] or "sshd")
+ENABLE_REMOTE="knopdroid"
+case "$ENABLE_REMOTE" in
+  knopdroid)
+    sv-enable knopdroid
+    sv down sshd 2>/dev/null || true
+    ;;
+  sshd)
+    sv-enable sshd
+    sv down knopdroid 2>/dev/null || true
+    ;;
+  *)
+    echo "Invalid ENABLE_REMOTE: $ENABLE_REMOTE" >&2
+    exit 1
+    ;;
+esac
 ```
 
 #### VPN Bundle
