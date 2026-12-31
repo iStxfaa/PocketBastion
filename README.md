@@ -36,7 +36,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 > [!WARNING]
 > These environments are experimental. Expect bugs and missing or outdated packages. <br />
-> Many Android devices ship an outdated Linux kernel. If the device is online, a VPN is required, not recommended: keep services behind WireGuard/Tailscale and never expose ports directly. A VPN reduces exposure — it does not patch the kernel.
+> Many Android devices ship an outdated Linux kernel. If the device is online, a VPN is required, not recommended: keep services behind WireGuard and never expose ports directly. A VPN reduces exposure — it does not patch the kernel. <br />
 > User-space containers are not a security boundary so don't run untrusted workloads in udocker or PRoot.
 
 * **Android fights long-running workloads.** Android 12+ kills "phantom" background processes; Doze and vendor battery optimizers suspend the rest. Exclude Termux from battery optimization, hold a wakelock (`termux-wake-lock`), and follow the phantom-process workaround in PocketLab.
@@ -84,11 +84,13 @@ No root is required for the base setup. Root is only needed for hardware-acceler
 * udocker — Docker/OCI containers in user space, no daemon _(`udocker`)_
 * proot-distro — chroot-like Linux distro environments via PRoot _(`proot-distro`)_
 
-#### Virtual Machines
+<br />
 
 > [!WARNING]
-> Rootless QEMU uses TCG software emulation and could take minutes just to boot. <br />
+> Rootless QEMU uses TCG software emulation and could take minutes just to boot a vm. <br />
 > Hardware acceleration (pKVM/AVF) requires root or the system Terminal on supported devices.
+
+#### Virtual Machines
 
 * Terminal-only _(`qemu-system-aarch64-headless`)_ [RECOMMENDED]
 * VMs with a DE/WM over X11 _(`qemu-system-aarch64`, from `x11-repo`)_
