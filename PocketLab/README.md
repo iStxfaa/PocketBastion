@@ -1,4 +1,4 @@
-<a id="top"></a>
+<a id="pocketlab-top"></a>
 
 # PocketLab
 
@@ -64,7 +64,19 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 Make the boot scripts directory then add the scripts into it _(`~/.termux/boot/`)_
 
 ```bash
+set -euo pipefail
+
 mkdir -p "/data/data/com.termux/files/home/.termux/boot/"
+BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot"
+HOME="/data/data/com.termux/files/home"
+BOOT_DIR="$HOME/.termux/boot"
+mkdir -p "$BOOT_DIR"
+
+# Pick one or more: vpn healthchecks knopdroid sshd
+for script in vpn healthchecks knopdroid; do
+  curl -fSLo "$BOOT_DIR/$script" "$BASE_URL/$script"
+  chmod u+x "$BOOT_DIR/$script"
+done
 ```
 
 #### VPN Starter
@@ -73,42 +85,20 @@ Turns on the VPN's service and ensures properly works at boot.
 
 * _Get the [**VPN Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/vpn)_
 
-```bash
-set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/vpn https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/vpn
-chmod u+x /data/data/com.termux/files/home/.termux/boot/vpn
-```
-
 #### Health Checks Starter
 
 Runs chron schedules to ensure the proper working of the services.
 
 * _Get the [**Health Checks Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/healthchecks)_
 
-```bash
-set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/healthchecks https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/healthchecks
-chmod u+x /data/data/com.termux/files/home/.termux/boot/healthchecks
-```
-
 #### Remote Access Starter
 
 Turns on either KnopDroid's [RECOMMENDED] or SSHD's service and ensures properly works at boot.
 
 * _Get the [**KnopDroid Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/knopdroid)_
-
-```bash
-set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/knopdroid https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/knopdroid
-chmod u+x /data/data/com.termux/files/home/.termux/boot/knopdroid
-```
-
+or
 * _Get the [**SSHD Boot Script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/sshd)_
-```bash
-set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/sshd https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/boot/sshd
-chmod u+x /data/data/com.termux/files/home/.termux/boot/sshd
-```
+
 <br />
 
 ### Packages
@@ -159,26 +149,35 @@ pkg install openssh
 Make the service's bundles directories then add the bundles into it _(`$PREFIX/var/service/`)_
 
 ```bash
+set -euo pipefail
+
 mkdir -p "/data/data/com.termux/files/usr/var/log/sv/" "/data/data/com.termux/files/usr/var/service/"
+BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services"
+PREFIX="/data/data/com.termux/files/usr"
+SV_DIR="$PREFIX/var/service"
+LOG_DIR="$PREFIX/var/log/sv"
+
+# Pick one or more: vpn healthchecks knopdroid sshd
+for svc in vpn healthchecks knopdroid; do
+  dir="$SV_DIR/$svc"
+  mkdir -p "$dir/log" "$LOG_DIR/$svc"
+
+  curl -fSLo "$dir/.env.example" "$BASE_URL/$svc/.env.example"
+  [ -f "$dir/.env" ] || cp "$dir/.env.example" "$dir/.env"
+
+  for file in run finish; do
+    curl -fSLo "$dir/$file" "$BASE_URL/$svc/$file"
+    chmod u+x "$dir/$file"
+  done
+
+  ln -sf "$PREFIX/share/termux-services/svlogger" "$dir/log/run"
+  ln -sfn "$LOG_DIR/$svc" "$dir/logs"
+done
 ```
 
 #### VPN Bundle
 
 * _Get the [**VPN Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/vpn)_
-
-```bash
-set -euo pipefail
-
-mkdir -p "/data/data/com.termux/files/usr/var/service/vpn/"
-curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/.env.example
-curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/run
-curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/finish
-chmod u+x /data/data/com.termux/files/usr/var/service/vpn/{run,finish}
-
-mkdir -p "/data/data/com.termux/files/usr/var/log/sv/vpn" "/data/data/com.termux/files/usr/var/service/vpn/log/"
-ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/vpn/log/run"
-ln -sfn "/data/data/com.termux/files/usr/var/log/sv/vpn" "/data/data/com.termux/files/usr/var/service/vpn/logs"
-```
 
 #### Health Checks Bundle
 
@@ -186,55 +185,12 @@ Smartly fixes and restarts down or broken services that their own service wont d
 
 * _Get the [**Health Checks Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/healthchecks)_
 
-```bash
-set -euo pipefail
-
-mkdir -p "/data/data/com.termux/files/usr/var/service/healthchecks/"
-curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/.env.example
-curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/run
-curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/finish
-chmod u+x /data/data/com.termux/files/usr/var/service/healthchecks/{run,finish}
-
-mkdir -p "/data/data/com.termux/files/usr/var/log/sv/healthchecks" "/data/data/com.termux/files/usr/var/service/healthchecks/log/"
-ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/healthchecks/log/run"
-ln -sfn "/data/data/com.termux/files/usr/var/log/sv/healthchecks" "/data/data/com.termux/files/usr/var/service/healthchecks/logs"
-```
-
 #### Remote Access Bundle
 
 Ensures KnopDroid's and SSHD's process are working correctly permanently.
 
 * _Get the [**KnopDroid Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/knopdroid)_
-
-```bash
-set -euo pipefail
-
-mkdir -p "/data/data/com.termux/files/usr/var/service/knopdroid/"
-curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/.env.example
-curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/run
-curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/finish
-chmod u+x /data/data/com.termux/files/usr/var/service/knopdroid/{run,finish}
-
-mkdir -p "/data/data/com.termux/files/usr/var/log/sv/knopdroid" "/data/data/com.termux/files/usr/var/service/knopdroid/log/"
-ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/knopdroid/log/run"
-ln -sfn "/data/data/com.termux/files/usr/var/log/sv/knopdroid" "/data/data/com.termux/files/usr/var/service/knopdroid/logs"
-```
-
 * _Get the [**SSHD Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)_
-
-```bash
-set -euo pipefail
-
-mkdir -p "/data/data/com.termux/files/usr/var/service/sshd/"
-curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/.env https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/.env.example
-curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/run https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/run
-curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/finish
-chmod u+x /data/data/com.termux/files/usr/var/service/sshd/{run,finish}
-
-mkdir -p "/data/data/com.termux/files/usr/var/log/sv/sshd" "/data/data/com.termux/files/usr/var/service/sshd/log/"
-ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/sshd/log/run"
-ln -sfn "/data/data/com.termux/files/usr/var/log/sv/sshd" "/data/data/com.termux/files/usr/var/service/sshd/logs"
-```
 
 <br />
 
@@ -242,4 +198,4 @@ ln -sfn "/data/data/com.termux/files/usr/var/log/sv/sshd" "/data/data/com.termux
 
 <img width="846" height="389" alt="Uptime" src="https://github.com/user-attachments/assets/18af1ff6-ddbe-494c-a00f-3b2f7b8af002" />
 
-<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br /> <p align="right">(<a href="#pocketlab-top">&uarr; Back to top</a>)</p>
