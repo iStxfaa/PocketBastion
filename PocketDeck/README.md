@@ -2,7 +2,7 @@
 
 # PocketDeck
 
-Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3, Xfce or LXQt.
+Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a Desktop Environment / Windows Manager.
 
 <br />
 
