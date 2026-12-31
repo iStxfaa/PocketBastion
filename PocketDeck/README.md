@@ -51,7 +51,7 @@ Satisfying PocketDeck dependencies by
 
 #### Launcher
 
-* _Paste the [**Launcher script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketDeck/launcher) into `$PREFIX/bin/pocketdeck`_
+* _Paste the [**Launcher script**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketDeck/pocketdeck) into `$PREFIX/bin/pocketdeck`_
 
 ```bash
 chmod u+x /data/data/com.termux/files/usr/bin/pocketdeck
