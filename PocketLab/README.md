@@ -156,15 +156,15 @@ pkg install openssh
 
 ### Services
 
-Make the services directory then add the bundles into it _(`$PREFIX/var/services/`)_
+Make the service's bundles directories then add the bundles into it _(`$PREFIX/var/service/`)_
 
 ```bash
-mkdir -p /data/data/com.termux/files/usr/var/services/
+mkdir -p "/data/data/com.termux/files/usr/var/log/sv/" "/data/data/com.termux/files/usr/var/service/"
 ```
 
 #### VPN Bundle
 
-* _Get the [**VPN Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/healthchecks)_
+* _Get the [**VPN Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/vpn)_
 
 ```bash
 set -euo pipefail
@@ -175,8 +175,9 @@ curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/run https://raw.githu
 curl -fSLo /data/data/com.termux/files/usr/var/service/vpn/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/vpn/finish
 chmod u+x /data/data/com.termux/files/usr/var/service/vpn/{run,finish}
 
-mkdir -p "/data/data/com.termux/files/usr/var/service/vpn/log/"
+mkdir -p "/data/data/com.termux/files/usr/var/log/sv/vpn" "/data/data/com.termux/files/usr/var/service/vpn/log/"
 ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/vpn/log/run"
+ln -sfn "/data/data/com.termux/files/usr/var/log/sv/vpn" "/data/data/com.termux/files/usr/var/service/vpn/logs"
 ```
 
 #### Health Checks Bundle
@@ -194,8 +195,9 @@ curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/run https://
 curl -fSLo /data/data/com.termux/files/usr/var/service/healthchecks/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/healthchecks/finish
 chmod u+x /data/data/com.termux/files/usr/var/service/healthchecks/{run,finish}
 
-mkdir -p "/data/data/com.termux/files/usr/var/service/healthchecks/log/"
+mkdir -p "/data/data/com.termux/files/usr/var/log/sv/healthchecks" "/data/data/com.termux/files/usr/var/service/healthchecks/log/"
 ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/healthchecks/log/run"
+ln -sfn "/data/data/com.termux/files/usr/var/log/sv/healthchecks" "/data/data/com.termux/files/usr/var/service/healthchecks/logs"
 ```
 
 #### Remote Access Bundle
@@ -213,8 +215,9 @@ curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/run https://raw
 curl -fSLo /data/data/com.termux/files/usr/var/service/knopdroid/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/knopdroid/finish
 chmod u+x /data/data/com.termux/files/usr/var/service/knopdroid/{run,finish}
 
-mkdir -p "/data/data/com.termux/files/usr/var/service/knopdroid/log/"
+mkdir -p "/data/data/com.termux/files/usr/var/log/sv/knopdroid" "/data/data/com.termux/files/usr/var/service/knopdroid/log/"
 ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/knopdroid/log/run"
+ln -sfn "/data/data/com.termux/files/usr/var/log/sv/knopdroid" "/data/data/com.termux/files/usr/var/service/knopdroid/logs"
 ```
 
 * _Get the [**SSHD Service Files**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)_
@@ -228,8 +231,9 @@ curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/run https://raw.gith
 curl -fSLo /data/data/com.termux/files/usr/var/service/sshd/finish https://raw.githubusercontent.com/iStxfaa/PocketDroid/refs/heads/main/PocketLab/services/sshd/finish
 chmod u+x /data/data/com.termux/files/usr/var/service/sshd/{run,finish}
 
-mkdir -p "/data/data/com.termux/files/usr/var/service/sshd/log/"
+mkdir -p "/data/data/com.termux/files/usr/var/log/sv/sshd" "/data/data/com.termux/files/usr/var/service/sshd/log/"
 ln -sf "/data/data/com.termux/files/usr/share/termux-services/svlogger" "/data/data/com.termux/files/usr/var/service/sshd/log/run"
+ln -sfn "/data/data/com.termux/files/usr/var/log/sv/sshd" "/data/data/com.termux/files/usr/var/service/sshd/logs"
 ```
 
 <br />
