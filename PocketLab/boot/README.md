@@ -12,16 +12,16 @@ Termux:Boot runs the `services` script after every reboot, and it runs your serv
 ~/.termux/boot/
 ├── services
 └── services.d/
-    ├── vpn
     ├── healthchecks
-    └── knopdroid # or sshd
+    ├── knopdroid # or sshd
+    └── vpn
 ```
 
 ## Scripts
 
 ### Services
 
-`~/.termux/boot/services` takes a wake lock, starts `termux-services`, then runs each executable file in `services.d/` in alphabetical order. A failed starter doesn't stop the others.
+`~/.termux/boot/services` takes a wake lock, starts `termux-services`, then runs each executable file in `services.d/` (`vpn > remote-access? > healthchecks`). A failed starter doesn't stop the others.
 
 ### Starters
 
