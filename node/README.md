@@ -68,10 +68,10 @@ chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,v
 
 #### Storage
 
-> [!WARN]
-> Exposing your device storage on a public facing node is highly risky.
+> [!WARNING]
+> Exposing your device storage on a public-facing node is highly risky.
 
-Optionally, give Termux access to shared storage at `~/storage/` _(`/data/data/com.termux/files/home/storage/`)_
+To share files between the phone ("mounted" at `/data/data/com.termux/files/home/storage/`) and Termux
 
 ```bash
 termux-setup-storage
