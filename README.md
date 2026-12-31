@@ -12,6 +12,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 ## Table of Contents
 
+* [License](#license)
 * [Limitations](#limitations)
 * [Suggestions](#suggestions)
 * [Prerequesites](#prerequesites)
@@ -40,6 +41,12 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 
 ---
+
+<br />
+
+## License
+
+Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) for more information.
 
 <br />
 
