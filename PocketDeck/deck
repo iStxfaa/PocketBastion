@@ -1,0 +1,29 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+usage="usage: deck {xfce|lxqt|i3|stop}"
+
+stop() {
+  am broadcast -a com.termux.x11.ACTION_STOP -p com.termux.x11 >/dev/null 2>&1 || true
+  pkill -f com.termux.x11 || true
+}
+
+case "${1:-}" in
+  xfce) session=xfce4-session ;;
+  lxqt) session=startlxqt ;;
+  i3)   session=i3 ;;
+  stop) stop; exit 0 ;;
+  *)    echo "$usage" >&2; exit 1 ;;
+esac
+
+command -v "$session" >/dev/null || { echo "deck: $session is not installed" >&2; exit 1; }
+
+stop
+termux-wake-lock
+pulseaudio --start --exit-idle-time=-1
+export PULSE_SERVER=127.0.0.1
+pactl load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1 >/dev/null 2>&1 || true
+
+# Bring the Termux:X11 app to the front, then start the X server and session
+am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null
+exec termux-x11 :1 -xstartup "dbus-launch --exit-with-session $session"
