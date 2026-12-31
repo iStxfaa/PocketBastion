@@ -3,7 +3,8 @@ set -Eeuo pipefail
 
 exec 2>&1
 
-source "$(dirname "$0")/.env"
+SERVICE_DIR="/data/data/com.termux/files/usr/var/service/vpn"
+source "$SERVICE_DIR/.env"
 
 echo "[vpn » run] Starting NetBird"
 
