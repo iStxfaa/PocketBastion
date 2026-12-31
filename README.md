@@ -45,9 +45,10 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 ## Requirements
 
-* Android 7+ (arm64 device recommended)
-* [Termux](https://github.com/termux/termux-app) from F-Droid or GitHub — **not** the Play Store build
-* Deck only: the [Termux:X11](https://github.com/termux/termux-x11) APK plus `pkg i x11-repo && pkg i termux-x11-nightly`
+> [!IMPORTANT]
+> Android 7+ (arm64 device recommended) <br />
+> [Termux](https://github.com/termux/termux-app) from F-Droid or GitHub — **not** the Play Store build  <br />
+> Deck only: the [Termux:X11](https://github.com/termux/termux-x11) APK plus `pkg i x11-repo && pkg i termux-x11-nightly`
 
 <br />
 
