@@ -20,16 +20,11 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3
 ## Suggestions
 
 > [!TIP]
-> A keyboard, mouse and external display make a big difference. <br />
-> If your device supports charging control, set a limit of around 80%.
+> A keyboard, mouse and external display make a big difference but are optional. <br />
 
 ## Prerequisites
 
-> Android 9+ mobile device. <br />
-> [Termux](https://termux.dev/en/), installed from F-Droid or GitHub. <br />
 > [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) app (nightly APK). <br />
-> Battery usage set to "Unrestricted" for both apps. <br />
-> Android 12+: [child process restrictions disabled](#android-kills-the-desktop).
 
 ## Setup
 
