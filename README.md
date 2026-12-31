@@ -30,6 +30,8 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
     - [Repositories](#repositories)
   + [Packages](#packages)
     - [Updating](#updating)
+    - [Installing](#installing)
+  + [Post-Install](#post-install)
 * [Setups](#setups)
   + [Deck](#deck)
   + [Lab](#lab)
@@ -129,7 +131,7 @@ No root is required for the base setup. Root is only needed for hardware-acceler
 
 ## Requirements
 
-Set up the environment before running any workload.
+Satisfying setups dependencies by
 
 ### Setup
 
@@ -145,6 +147,19 @@ Pick your preferred mirrors.
 termux-change-repo
 ```
 
+<br />
+
+> [!CAUTION]
+> Exposing your device storage on a public-facing node is highly risky.
+
+#### Storage
+
+To share files between the device _("linked" at `/data/data/com.termux/files/home/storage/shared/`)_ and Termux
+
+```bash
+termux-setup-storage
+```
+
 ### Packages
 
 #### Updating
@@ -152,6 +167,19 @@ termux-change-repo
 * Full system upgrade:
 ```bash
 pkg update && pkg upgrade -y
+```
+
+#### Installing
+
+* Termux Essentials:
+```bash
+pkg install termux-auth termux-services
+```
+
+#### Post-Install
+* Set a strong password
+```bash
+passwd
 ```
 
 <br />
