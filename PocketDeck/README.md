@@ -42,11 +42,13 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3
 
 ## Requirements
 
-### Termux X11
+### Setup
+
+#### Termux X11
 
 * Install the previously downloaded `termux-x11-default-release.apk` then open it once.
 
-### Setup
+<br />
 
 > [!NOTE]
 > Audio uses anonymous TCP on `127.0.0.1`, so other apps on the phone can reach it. <br />
