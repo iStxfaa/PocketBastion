@@ -131,9 +131,11 @@ No root is required for the base setup. Root is only needed for hardware-acceler
 
 ## Requirements
 
-Satisfying setups dependencies by
-
 ### Setup
+
+Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
+
+<br />
 
 #### Termux
 
