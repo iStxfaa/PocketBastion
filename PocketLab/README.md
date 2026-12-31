@@ -53,7 +53,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 ## Suggestions
 
 > [!TIP]
-> Always run on tmux sessions to prevent connection drops.
+> Always run on tmux sessions to prevent connection drops. <br />
 > Heavy and resource demandant programs will drain your battery, use on-demand deploying with KnopDroid.
 
 <br />
