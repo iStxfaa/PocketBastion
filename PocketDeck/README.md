@@ -18,7 +18,7 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
     - [Updating](#updating)
     - [Installing](#installing)
     - [Terminals](#terminals)
-    - [Desktop](#desktops)
+    - [Desktops](#desktops)
 * [Troubleshoot](#troubleshoot)
 
 ---
