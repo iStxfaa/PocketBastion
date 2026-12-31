@@ -28,7 +28,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 ## Limitations
 
 > [!WARNING]
-> These environments are experimental. Expect bugs and missing or outdated packages.
+> These environments are experimental. Expect bugs and missing or outdated packages. <br />
 > Most of Android devices use an outdated linux kernel, a VPN is required rather than recommended if online.
 
 ## Modes
