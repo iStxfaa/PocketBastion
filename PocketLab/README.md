@@ -64,20 +64,20 @@ mkdir -p /data/data/com.termux/files/home/.termux/boot/
 
 Turns on the VPN's service and ensures properly works at boot.
 
-* _Paste the [**VPN script**](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn) into `~/.termux/boot/vpn`_
+* _Paste the [**VPN script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/vpn) into `~/.termux/boot/vpn`_
 
 #### Health Checks
 
 Runs chron schedules to ensure the proper working of the services.
 
-* _Paste the [**Health Checks script**](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthchecks) into `~/.termux/boot/healthchecks`_
+* _Paste the [**Health Checks script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/healthchecks) into `~/.termux/boot/healthchecks`_
 
 #### Remote Access
 
 Turns on either KnopDroid's [RECOMMENDED] or SSHD's service and ensures properly works at boot.
 
-* _Paste the [**KnopDroid script**](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid) into `~/.termux/boot/knopdroid`_
-* _Paste the [**SSHD script**](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/sshd) into `~/.termux/boot/sshd`_
+* _Paste the [**KnopDroid script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/knopdroid) into `~/.termux/boot/knopdroid`_
+* _Paste the [**SSHD script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/boot/sshd) into `~/.termux/boot/sshd`_
 
 Make them executable, then reboot to test:
 ```bash
