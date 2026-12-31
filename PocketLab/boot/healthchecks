@@ -6,6 +6,8 @@ export HOME="/data/data/com.termux/files/home"
 export PATH="$PREFIX/bin:$PREFIX/bin/applets:$PATH"
 export SVDIR="${SERVICES:-$PREFIX/var/service}"
 
+echo "[healthchecks » boot] Running Health Checks's Daemon"
+
 # Let network/VPN settle before anything binds
 sleep 15
 
