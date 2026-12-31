@@ -1,29 +1,73 @@
 #!/data/data/com.termux/files/usr/bin/bash
+# pocketdeck - start a Termux:X11 desktop session
 set -euo pipefail
 
-usage="usage: deck {xfce|lxqt|i3|stop}"
+DISPLAY_NUM="${PD_DISPLAY:-:1}"
+X11_APP="com.termux.x11"
+started_audio=0
 
-stop() {
-  am broadcast -a com.termux.x11.ACTION_STOP -p com.termux.x11 >/dev/null 2>&1 || true
-  pkill -f com.termux.x11 || true
+usage() {
+  cat <<USAGE
+usage: pocketdeck <command> [termux-x11 options]
+
+commands:
+  cinnamon | xfce | lxqt | i3   start a desktop
+  stop                          stop the running desktop
+  status                        show whether one is running
+  help                          show this help
+
+environment:
+  PD_DISPLAY=:1     X display to use
+  PD_AUDIO_TCP=1    share audio on 127.0.0.1 (for PRoot containers)
+USAGE
 }
 
-case "${1:-}" in
-  xfce) session=xfce4-session ;;
-  lxqt) session=startlxqt ;;
-  i3)   session=i3 ;;
-  stop) stop; exit 0 ;;
-  *)    echo "$usage" >&2; exit 1 ;;
+die() { echo "pocketdeck: $*" >&2; exit 1; }
+running() { pgrep -f "$X11_APP" >/dev/null 2>&1; }
+
+stop() {
+  am broadcast -a "$X11_APP.ACTION_STOP" -p "$X11_APP" >/dev/null 2>&1 || true
+  pkill -f "$X11_APP" || true
+}
+
+cleanup() {
+  if (( started_audio )); then pulseaudio --kill >/dev/null 2>&1 || true; fi
+  termux-wake-unlock || true
+}
+
+cmd="${1:-help}"
+(( $# )) && shift
+
+case "$cmd" in
+  cinnamon) session=cinnamon-session ;;
+  xfce)     session=xfce4-session ;;
+  lxqt)     session=startlxqt ;;
+  i3)       session=i3 ;;
+  stop)     stop; exit 0 ;;
+  status)   if running; then echo "running"; exit 0; else echo "stopped"; exit 1; fi ;;
+  help|-h|--help) usage; exit 0 ;;
+  *)        usage >&2; exit 2 ;;
 esac
 
-command -v "$session" >/dev/null || { echo "deck: $session is not installed" >&2; exit 1; }
+for bin in "$session" termux-x11 dbus-launch pulseaudio; do
+  command -v "$bin" >/dev/null || die "$bin is not installed"
+done
+running && die "a session is already running, use 'pocketdeck stop' first"
 
-stop
+trap cleanup EXIT
 termux-wake-lock
-pulseaudio --start --exit-idle-time=-1
-export PULSE_SERVER=127.0.0.1
-pactl load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1 >/dev/null 2>&1 || true
 
-# Bring the Termux:X11 app to the front, then start the X server and session
-am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null
-exec termux-x11 :1 -xstartup "dbus-launch --exit-with-session $session"
+if ! pulseaudio --check; then
+  pulseaudio --start --exit-idle-time=-1 || die "could not start PulseAudio"
+  started_audio=1
+fi
+
+if [[ "${PD_AUDIO_TCP:-0}" == 1 ]]; then
+  pactl load-module module-native-protocol-tcp \
+    listen=127.0.0.1 auth-ip-acl=127.0.0.1 auth-anonymous=1 >/dev/null 2>&1 || true
+fi
+
+am start --user 0 -n "$X11_APP/$X11_APP.MainActivity" >/dev/null ||
+  die "could not open Termux:X11, is the app installed?"
+
+termux-x11 "$DISPLAY_NUM" "$@" -xstartup "dbus-launch --exit-with-session $session"
