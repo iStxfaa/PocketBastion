@@ -13,7 +13,8 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 ## Table of Contents
 
 * [Limitations](#limitations)
-* [Requirements](#requirements)
+* [Suggestions](#suggestions)
+* [Prerequesites](#prerequesites)
 * [Features](#features)
   + [Modes](#modes)
     - [Desktop](#desktop)
@@ -26,6 +27,8 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 * [Setups](#setups)
   + [Deck](#deck)
   + [Lab](#lab)
+* [Troubleshooting](#troubleshooting)
+  + [Child Process](#child-process)
 
 
 ---
@@ -39,16 +42,25 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 > Many Android devices ship an outdated Linux kernel. If the device is online, a VPN is required, not recommended: keep services behind WireGuard and never expose ports directly. A VPN reduces exposure — it does not patch the kernel. <br />
 > User-space containers are not a security boundary so don't run untrusted workloads in udocker or PRoot.
 
-* **Android fights long-running workloads.** Android 12+ kills "phantom" background processes; Doze and vendor battery optimizers suspend the rest. Exclude Termux from battery optimization, hold a wakelock (`termux-wake-lock`), and follow the phantom-process workaround in PocketLab.
+<br />
+
+## Suggestions
+
+> [!TIP]
+> Back up your data, then fully wipe the device for a clean startup. <br />
+> Use a de-Googlized custom ROM such as [GrapheneOS](https://grapheneos.org/), [LineageOS](https://lineageos.org/) or [CalyxOS](https://calyxos.org/). <br />
+> Debloat your stock Android as much as possible with [AppManagerNG](https://github.com/SysAdminDoc/AppManagerNG)  <br />
+> If your device supports charging control, set a limit of around 80%.
 
 <br />
 
-## Requirements
+## Prerequesites
 
 > [!IMPORTANT]
-> Android 7+ (arm64 device recommended) <br />
-> [Termux](https://github.com/termux/termux-app) from F-Droid or GitHub — **not** the Play Store build  <br />
-> Deck only: the [Termux:X11](https://github.com/termux/termux-x11) APK plus `pkg i x11-repo && pkg i termux-x11-nightly`
+> Android 7+ (arm64 device recommended). <br />
+> "Disable child process restrictions" enabled from Developer Options _(you may want to check #troubleshooting)_. <br />
+> [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app) [RECOMMENDED] or [F-Droid](https://f-droid.org/es/packages/com.termux/) _(**NO** Play Store_).  <br />
+> A lot of patience.
 
 <br />
 
@@ -118,4 +130,27 @@ Turn your phone into a Linux "deck" with [PocketDeck](https://github.com/iStxfaa
 
 Turn your phone into a Linux "server" with [PocketLab](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab).
 
-<br /><p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br />
+
+## Troubleshooting
+
+### Child Process
+
+Android 12+ can kill Termux's background processes. On Android 14+, try **Developer options → Disable child process restrictions** first. Otherwise, run the commands for your version from a computer with ADB.
+
+#### Android 12
+```sh
+adb shell device_config set_sync_disabled_for_tests persistent
+adb shell device_config put activity_manager max_phantom_processes 2147483647
+adb shell device_config get activity_manager max_phantom_processes
+```
+
+The first command also stops Android from syncing other remote configuration.
+
+#### Android 12L and 13+
+```sh
+adb shell settings put global settings_enable_monitor_phantom_procs false
+adb shell settings get global settings_enable_monitor_phantom_procs
+```
+
+<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
