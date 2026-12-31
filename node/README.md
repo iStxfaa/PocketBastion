@@ -53,8 +53,23 @@ Pick your preferred mirrors.
 ```bash
 termux-change-repo
 ```
+### Boot
+
+Open Termux:Boot once, then add these scripts to `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
+
+* **[KnopDroid](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid)** _(`~/.termux/boot/knopdroid`)_
+* **[HealthChecks](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthcheck)** _(`~/.termux/boot/healthcheck`)_
+* **[VPN](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn)** _(`~/.termux/boot/vpn`)_
+
+Make them executable, then reboot to test:
+```bash
+chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,vpn}
+```
 
 #### Storage
+
+> [!WARN]
+> Exposing your device storage on a public facing node is highly risky.
 
 Optionally, give Termux access to shared storage at `~/storage/` _(`/data/data/com.termux/files/home/storage/`)_
 
@@ -75,7 +90,7 @@ pkg update && pkg upgrade -y
 
 * Termux Essentials:
 ```bash
-pkg install openssh termux-auth termux-services tmux
+pkg install openssh termux-auth termux-services tmux netcat-openbsd
 
 # Optional Remote Access
 pkg install openssh
@@ -94,18 +109,6 @@ cd SSHDroid
 cargo build --release -p knopdroid,passwdroid,sshd-watchdroid
 ```
 
-### Boot
-
-Open Termux:Boot once, then add these scripts to `~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
-
-* **[KnopDroid](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/knopdroid)** _(`~/.termux/boot/knopdroid`)_
-* **[HealthChecks](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/healthcheck)** _(`~/.termux/boot/healthcheck`)_
-* **[VPN](https://github.com/iStxfaa/PocketBastion/tree/main/node/boot/vpn)** _(`~/.termux/boot/vpn`)_
-
-Make them executable, then reboot to test:
-```bash
-chmod u+x /data/data/com.termux/files/home/.termux/boot/{knopdroid,healthcheck,vpn}
-```
 
 ## Proof of Concept
 
