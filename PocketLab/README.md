@@ -12,6 +12,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 
 ## Table of Contents
 
+* [License](#license)
 * [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
@@ -31,6 +32,12 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 * [Proof of Concept](#proof-of-concept-bundle)
 
 ---
+
+<br />
+
+## License
+
+Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) for more information.
 
 <br />
 
