@@ -33,7 +33,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 ## Suggestions
 
 > [!TIP]
-> Always run on tmux sessions to prevent getting terminated.
+> Always run on tmux sessions to prevent connection drops.
 
 <br />
 
