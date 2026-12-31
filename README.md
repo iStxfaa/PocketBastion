@@ -47,9 +47,9 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 ## Suggestions
 
 > [!TIP]
-> Back up your data, then fully wipe the device for a clean startup. <br />
+> Back up your data, then fully wipe / factory reset the device for a clean startup. <br />
 > Use a de-Googlized custom ROM such as [GrapheneOS](https://grapheneos.org/), [LineageOS](https://lineageos.org/) or [CalyxOS](https://calyxos.org/). <br />
-> Debloat your stock Android as much as possible with [AppManagerNG](https://github.com/SysAdminDoc/AppManagerNG)  <br />
+> Or debloat your stock Android as much as possible with [AppManagerNG](https://github.com/SysAdminDoc/AppManagerNG).  <br />
 > If your device supports charging control, set a limit of around 80%.
 
 <br />
