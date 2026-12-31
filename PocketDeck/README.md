@@ -30,7 +30,9 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3
 
 ## Prerequisites
 
-> [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) app (nightly APK). <br />
+> [!IMPORTANT]
+> [Termux:X11](https://github.com/termux/termux-x11/) installed from the same source as Termux. <br />
+> Battery optimization set to "unrestricted" for the Termux:X11 Application too.
 
 <br />
 
@@ -51,6 +53,11 @@ pkg update && pkg upgrade -y
 * Full system upgrade:
 ```bash
 pkg update && pkg upgrade -y
+```
+
+#### Installing
+```bash
+pkg install x11-repo termux-x11-nightly
 ```
 
 #### Terminals
