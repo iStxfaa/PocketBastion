@@ -64,7 +64,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 Make the boot scripts directory then add the scripts into it _(`~/.termux/boot/`)_
 
 ```bash
-mkdir -p /data/data/com.termux/files/home/.termux/boot/
+mkdir -p "/data/data/com.termux/files/home/.termux/boot/"
 ```
 
 #### VPN Starter
