@@ -4,18 +4,20 @@
 
 Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and i3, Xfce or LXQt.
 
+<br />
+
 ## Table of Contents
 
 * [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
+    - [Launcher](#launcher)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
     - [Terminals](#terminals)
-    - [Desktop](#desktop)
-* [Launcher](#launcher)
+    - [Desktop](#desktops)
 * [Troubleshoot](#troubleshoot)
 
 ---
@@ -43,9 +45,19 @@ Satisfying PocketDeck dependencies by
 
 ### Setup
 
+> [!NOTE]
+> Audio uses anonymous TCP on `127.0.0.1`, so other apps on the phone can reach it. <br />
+> Remove the `PULSE_SERVER` and `pactl` lines if you don't want that.
+
+#### Launcher
+
+* _Paste the [**Launcher script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketDeck/launcher) into `$PREFIX/bin/pocketdeck`_
+
 ```bash
-pkg update && pkg upgrade -y
+chmod u+x /data/data/com.termux/files/usr/bin/pocketdeck
 ```
+
+<br />
 
 ### Packages
 
@@ -57,6 +69,7 @@ pkg update && pkg upgrade -y
 ```
 
 #### Installing
+
 ```bash
 pkg install x11-repo termux-x11-nightly
 ```
@@ -65,19 +78,19 @@ pkg install x11-repo termux-x11-nightly
 
 Pick one or more.
 
-* Alacritty: _A fast, GPU-accelerated terminal._
+* [Alacritty](https://alacritty.org/): _A fast, GPU-accelerated terminal._
 
 ```bash
 pkg install alacritty
 ```
 
-* Ghostty: _A modern GPU-accelerated terminal. It may not start without working graphics acceleration._
+* [Ghostty](https://ghostty.org/): _A modern GPU-accelerated terminal. It may not start without working graphics acceleration._
 
 ```bash
 pkg install ghostty
 ```
 
-* Aterm: _A very light X11 terminal for low-end devices._
+* [Aterm](https://aterm.io/): _A very light X11 terminal for low-end devices._
 
 ```bash
 pkg install aterm
@@ -85,28 +98,44 @@ pkg install aterm
 
 <br />
 
-### Desktop
+### Desktops
 
-Install one or more.
+Install one desktop environment / window manager or more from below.
 
-| Desktop | Best for | Install |
-| --- | --- | --- |
-| Xfce | A good default | `pkg install xfce4 xfce4-terminal` |
-| LXQt | A lighter Qt desktop | `pkg install lxqt` |
-| i3 | Keyboard-driven tiling | `pkg install i3 i3status dmenu xfce4-terminal` |
-
-## Launcher
-
-* _Paste the [**Launcher script**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketDeck/launcher) into `$PREFIX/bin/pocketdeck`_
+* [Cinnamon](https://wikipedia.org/wiki/Cinnamon_(desktop_environment))
 
 ```bash
-chmod u+x /data/data/com.termux/files/usr/bin/pocketdeck
+pkg install cinnamon
 ```
 
-Then run `pocketdeck xfce`, `pocketdeck lxqt` or `pocketdeck i3`, and `pocketdeck stop` when you're done.
+* [XFCE](https://xfce.org/)
 
-> [!NOTE]
-> Audio uses anonymous TCP on `127.0.0.1`, so other apps on the phone can reach it. Remove the `PULSE_SERVER` and `pactl` lines if you don't want that.
+```bash
+pkg install xfce4 xfce4-terminal
+```
+
+* [LXQt](https://lxqt-project.org/)
+
+```bash
+pkg install lxqt
+```
+
+* [i3](https://i3wm.org/)
+
+```bash
+pkg install i3 i3status dmenu
+```
+
+<br /> <div align="center">
+
+| Desktops | Use case | Performance |
+| --- | :-: | :-: |
+| Cinnamon | _User-friendly_ | _Slowest_ |
+| XFCE | _A good default_ | _High_ |
+| LXQt | _A lighter Qt desktop_ | _Mid_ |
+| i3 | _Keyboard-driven tiling_ | _Highest_ |
+
+</div>
 
 <br />
 
