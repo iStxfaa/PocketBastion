@@ -13,6 +13,7 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 ## Table of Contents
 
 * [License](#license)
+* [Limitations](#limitations)
 * [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
@@ -41,10 +42,19 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 <br />
 
+## Limitations
+
+> [!CAUTION]
+> These environments are experimental. Expect bugs and missing or outdated packages. <br />
+> You can only run arm64 lightweight programs / servers.
+
+<br />
+
 ## Suggestions
 
 > [!TIP]
 > Always run on tmux sessions to prevent connection drops.
+> Heavy and resource demandant programs will drain your battery, use on-demand deploying with KnopDroid.
 
 <br />
 
@@ -162,7 +172,7 @@ Make the service's bundles directories then add the bundles into it _(`$PREFIX/v
 set -euo pipefail
 
 BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services"
-SV_DIR="$/data/data/com.termux/files/usr/var/service"
+SV_DIR="/data/data/com.termux/files/usr/var/service"
 LOG_DIR="/data/data/com.termux/files/usr/var/log/sv"
 
 # Install all four service bundles
@@ -221,6 +231,6 @@ Ensures KnopDroid's and SSHD's process are working correctly permanently.
 
 ## Proof of Concept
 
-<img width="846" height="389" alt="Uptime" src="https://github.com/user-attachments/assets/18af1ff6-ddbe-494c-a00f-3b2f7b8af002" />
+<img width="846" height="389" alt="1 Month uptime proof" src="https://github.com/user-attachments/assets/18af1ff6-ddbe-494c-a00f-3b2f7b8af002" />
 
 <br /> <p align="right">(<a href="#pocketlab-top">&uarr; Back to top</a>)</p>
