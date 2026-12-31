@@ -34,7 +34,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 
 ## Limitations
 
-> [!WARNING]
+> [!CAUTION]
 > These environments are experimental. Expect bugs and missing or outdated packages. <br />
 > Many Android devices ship an outdated Linux kernel. If the device is online, a VPN is required, not recommended: keep services behind WireGuard and never expose ports directly. A VPN reduces exposure — it does not patch the kernel. <br />
 > User-space containers are not a security boundary so don't run untrusted workloads in udocker or PRoot.
