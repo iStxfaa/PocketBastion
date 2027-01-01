@@ -34,8 +34,8 @@ Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Term
 
 ```bash
 set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/pocketdeck https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup
-chmod u+x /data/data/com.termux/files/home/.termux/boot/pocketdeck
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/startup https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup
+chmod u+x /data/data/com.termux/files/home/.termux/boot/startup
 ```
 
 ### Installing
