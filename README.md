@@ -74,7 +74,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) 
 > Android 7+ (arm64 device recommended). <br />
 > "Disable child process restrictions" enabled from Developer Options _(you may want to check #troubleshooting)_. <br />
 > [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux/) _(**NO** Play Store_).  <br />
-> Battery optimization set to "unrestricted" for the Termux Application. <br />
+> Battery optimization set to "unrestricted" and allowed background running for the Termux Application. <br />
 > A lot of patience.
 
 <br />
@@ -141,7 +141,9 @@ No root is required for the base setup. Root is only needed for hardware-acceler
 
 #### Termux
 
-Install the previously downloaded `termux-app_vX.Y.Z+github-debug_universal.apk` _(GitHub)_ or `com.termux_X.apk` _(F-Droid)_ then open it.
+Install the previously downloaded `termux-app_vX.Y.Z+github-debug_universal.apk` _(GitHub)_ or `com.termux_X.apk` _(F-Droid)_ then open it. <br />
+Allow background running from the Termux application settings, to prevent process killings. <br />
+Turn battery optimization set to "unrestricted" from the Termux application settings, to prevent process killings.
 
 #### Repositories
 
