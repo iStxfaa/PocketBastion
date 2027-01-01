@@ -29,6 +29,7 @@ Termux:Boot triggers the startup script once, on every single reboot. [runit](ht
 ## Requirements
 
 Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
+Turn battery optimization set to "unrestricted" from the Termux:Boot application settings.
 
 ### Setup
 
