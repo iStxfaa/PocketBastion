@@ -1,0 +1,46 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eo pipefail
+shopt -s nullglob
+
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+
+LOG_DIR="$PREFIX/var/log/boot"
+LOG_FILE="$LOG_DIR/boot-$(date '+%Y%m%d-%H%M%S').log"
+LINK="$HOME/.termux/latest-boot.log"   # outside boot/, which Termux:Boot executes
+MAX_LOGS=10
+
+mkdir -p "$LOG_DIR" "${LINK%/*}"
+exec >>"$LOG_FILE" 2>&1
+
+ln -sfn "${LOG_FILE##*/}" "$LOG_DIR/latest.log"
+ln -sfn "$LOG_DIR/latest.log" "$LINK"
+
+# Keep only the newest MAX_LOGS files (timestamped names sort oldest first)
+logs=("$LOG_DIR"/boot-*.log)
+excess=$(( ${#logs[@]} - MAX_LOGS ))
+if (( excess > 0 )); then
+  rm -f -- "${logs[@]:0:excess}"
+fi
+
+log() { echo "$(date '+%F %T') [BOOT » Startup] $*"; }
+
+log "Starting services..."
+
+termux-wake-lock || log "Wake lock failed"
+
+if ! . "$PREFIX/etc/profile.d/start-services.sh"; then
+  log "start-services.sh failed, is termux-services installed?"
+  exit 1
+fi
+
+# runsvdir starts in the background: wait up to about 20s for it
+for (( try = 1; try <= 10; try++ )); do
+  pgrep -x runsvdir >/dev/null && break
+  sleep 2
+done
+if ! pgrep -x runsvdir >/dev/null; then
+  log "runsvdir is not running"
+  exit 1
+fi
+
+log "Services started successfully"
