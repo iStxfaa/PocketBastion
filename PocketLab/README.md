@@ -118,20 +118,15 @@ pkg install openssh
 
 #### VPN Container
 
-* _Create a container for the VPN._
+* _Create and setup the container for the VPN._
 
 ```bash
 proot-distro install alpine
 proot-distro rename alpine netbird
-```
-
-* _Setting up the VPN inside the container._
-
-```bash
-adduser -s /bin/ash -m /home/netbird netbird
-su - netbird
-apk add netbird
-exit
+proot-distro login netbird -- sh -c '
+  apk add netbird &&
+  adduser -s /bin/ash -h /home/netbird -D netbird
+'
 ```
 
 <br />
