@@ -18,13 +18,13 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
-    - [Termux:Boot](#termux-boot)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
   + [Containers](#containers)
+    - [VPN](#vpn-container)
   + [Services](#services)
-    - [VPN](#vpn)
+    - [VPN](#vpn-bundle)
     - [Health Checks](#health-checks-bundle)
     - [Remote Access](#remote-access-bundle)
 * [Proof of Concept](#proof-of-concept-bundle)
@@ -68,9 +68,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 ### Setup
 
-#### Termux Boot
-
-* Follow the [**PocketLab's Boot guide**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) entirely.
+* Follow the [**PocketLab's Boot guide**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) entirely before proceeding.
 
 <br />
 
@@ -113,6 +111,27 @@ cargo build --release -p knopdroid,passwdroid,sshd-watchdroid
 [OpenSSH](https://openssh.org/)
 ```bash
 pkg install openssh
+```
+<br />
+
+### Containers
+
+#### VPN Container
+
+* _Create a container for the VPN._
+
+```bash
+proot-distro install alpine
+proot-distro rename alpine netbird
+```
+
+* _Setting up the VPN inside the container._
+
+```bash
+adduser -s /bin/ash -m /home/netbird netbird
+su - netbird
+apk add netbird
+exit
 ```
 
 <br />
