@@ -3,7 +3,6 @@
 # PocketLab - Services
 
 [runit](https://smarden.org/runit/) ([`termux-services`](https://wiki.termux.com/wiki/Termux-services)) handles and keeps services alive.
-`$PREFIX/var/services/` _(`/data/data/com.termux/files/usr/var/services/`)_
 
 <br />
 
@@ -38,9 +37,12 @@ Termux-services has to be installed and working properly.
 ```bash
 set -euo pipefail
 
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services"
 SV_DIR="/data/data/com.termux/files/usr/var/service"
 LOG_DIR="/data/data/com.termux/files/usr/var/log/sv"
+
+mkdir -p "$SV_DIR" "$LOG_DIR"
 
 # Install all four service bundles
 for svc in vpn healthchecks knopdroid sshd; do
