@@ -43,7 +43,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 > [!IMPORTANT]
 > [Termux:X11](https://github.com/termux/termux-x11/) downloded. <br />
-> Ensure battery optimization set to "unrestricted" and enabled background usage for the Termux:X11 Application too.
+> Ensure battery optimization set to "unrestricted" and allowed background running for the Termux:X11 Application too.
 
 <br />
 
@@ -54,7 +54,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 #### X11
 
 * _Install the previously downloaded `termux-x11-default-release.apk` then open it once._
-* Turn background usage set to "enabled" from the Termux:X11 application settings, to prevent process killings.
+* Allow background running from the Termux:X11 application settings, to prevent process killings.
 * Turn battery optimization set to "unrestricted" from the Termux:X11 application settings, to prevent process killings.
 
 #### Launcher
