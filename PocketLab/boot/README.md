@@ -1,47 +1,43 @@
-<a id="top"></a>
+<a id="pocketlab-boot-top"></a>
 
 # PocketLab - Boot
 
-Termux:Boot runs the `services` script after every reboot, and it runs your service starters.
+Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Termux-services) (`termux-services`) keeps services alive.
 
-## Directory
+<br />
 
-`~/.termux/boot/` _(`/data/data/com.termux/files/home/.termux/boot/`)_
+## Table of Contents
 
-```text
-~/.termux/boot/
-├── services
-└── services.d/
-    ├── healthchecks
-    ├── knopdroid # or sshd
-    └── vpn
-```
+* [Suggestions](#suggestions)
+* [Prerequisites](#prerequisites)
+* [Requirements](#requirements)
+  + [Setup](#setup)
+  + [Installing](#installing)
+* [Troubleshoot](#troubleshoot)
 
-## Scripts
+---
 
-### Services
+<br />
 
-`~/.termux/boot/services` takes a wake lock, starts `termux-services`, then runs each executable file in `services.d/` (`vpn > remote-access? > healthchecks`). A failed starter doesn't stop the others.
+## Requirements
 
-### Starters
+### Setup
 
-| Starter | Path |
-| --- | --- |
-| VPN | `~/.termux/boot/services.d/vpn` |
-| Health Checks | `~/.termux/boot/services.d/healthchecks` |
-| Remote Access | `~/.termux/boot/services.d/knopdroid` or `~/.termux/boot/services.d/sshd` |
-
-Each starter only needs to bring its service up:
-
-```sh
-#!/data/data/com.termux/files/usr/bin/sh
-sv up vpn
-```
-
-Make every script executable:
+* _Get the [**Boot Startup Script**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup)_
 
 ```bash
-chmod u+x ~/.termux/boot/services ~/.termux/boot/services.d/*
+set -euo pipefail
+curl -fSLo /data/data/com.termux/files/home/.termux/boot/pocketdeck https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup
+chmod u+x /data/data/com.termux/files/home/.termux/boot/pocketdeck
 ```
 
-<br /> <p align="right">(<a href="#top">&uarr; Back to top</a>)</p>
+<br />
+
+### Installing
+
+```bash
+install -Dm700 startup /data/data/com.termux/files/home/.termux/boot/startup
+cat /data/data/com.termux/files/home/.termux/latest-boot.log
+```
+
+<br /> <p align="right">(<a href="#pocketlab-boot-top">&uarr; Back to top</a>)</p>
