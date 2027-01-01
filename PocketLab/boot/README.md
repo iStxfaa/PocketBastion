@@ -2,7 +2,7 @@
 
 # PocketLab - Boot
 
-Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Termux-services) (`termux-services`) keeps services alive.
+Termux:Boot triggers the startup script once, on every single reboot. [runit](https://smarden.org/runit/) ([`termux-services`](https://wiki.termux.com/wiki/Termux-services)) handles and keeps services alive.
 
 <br />
 
@@ -11,7 +11,6 @@ Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Term
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
-  + [Installing](#installing)
 * [Checks](#checks)
 * [Troubleshooting](#troubleshooting)
 
@@ -22,26 +21,25 @@ Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Term
 ## Prerequisites
 
 > [!IMPORTANT]
-> [PocketDroid](https://github.com/iStxfaa/PocketDroid/) setted.
+> [PocketDroid](https://github.com/iStxfaa/PocketDroid/) setted. <br />
+> [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot) from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) installed from the same source as Termux. <br />
 
 <br />
 
 ## Requirements
 
+Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
+
 ### Setup
 
-* _Get the [**Boot Startup Script**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup)_
+* _Get and install the [**Boot Startup Script**](https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot/startup)_
 
 ```bash
 set -euo pipefail
-curl -fSLo /data/data/com.termux/files/home/.termux/boot/startup https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/startup
-chmod u+x /data/data/com.termux/files/home/.termux/boot/startup
-```
 
-### Installing
-
-```bash
-install -Dm700 startup /data/data/com.termux/files/home/.termux/boot/startup
+mkdir -p "/data/data/com.termux/files/home/.termux/boot/"
+curl -fSLo "/data/data/com.termux/files/home/.termux/boot/startup" "https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot/startup"
+chmod 700 "/data/data/com.termux/files/home/.termux/boot/startup"
 ```
 
 <br />
@@ -51,14 +49,14 @@ install -Dm700 startup /data/data/com.termux/files/home/.termux/boot/startup
 After booting at least once, you can check the logs
 
 ```bash
-cat /data/data/com.termux/files/home/.termux/latest-boot.log
+cat "/data/data/com.termux/files/home/.termux/latest-boot.log"
 ```
 
 or
 
 ```bash
-ls /data/data/com.termux/files/usr/var/log/boot/
-cat /data/data/com.termux/files/usr/var/log/boot/latest.log
+ls "/data/data/com.termux/files/usr/var/log/boot/"
+cat "/data/data/com.termux/files/usr/var/log/boot/latest.log"
 ```
 
 <br />
