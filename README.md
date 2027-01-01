@@ -15,7 +15,7 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
 * [License](#license)
 * [Limitations](#limitations)
 * [Suggestions](#suggestions)
-* [Prerequesites](#prerequesites)
+* [Prerequisites](#prerequisites)
 * [Features](#features)
   + [Modes](#modes)
     - [Desktop](#desktop)
@@ -38,7 +38,6 @@ Give your Android device another life: a tiny desktop deck, or an affordable, li
   + [Lab](#lab)
 * [Troubleshooting](#troubleshooting)
   + [Child Process](#child-process)
-
 
 ---
 
@@ -69,7 +68,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) 
 
 <br />
 
-## Prerequesites
+## Prerequisites
 
 > [!IMPORTANT]
 > Android 7+ (arm64 device recommended). <br />
