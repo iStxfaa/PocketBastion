@@ -22,7 +22,7 @@ Termux:Boot triggers the startup script once, on every single reboot. [runit](ht
 
 > [!IMPORTANT]
 > [PocketDroid](https://github.com/iStxfaa/PocketDroid/) setted. <br />
-> [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot) from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) installed from the same source as Termux. <br />
+> [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot) from [GitHub](https://github.com/termux/termux-boot/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux.boot/) downloaded from the same source as Termux. <br />
 
 <br />
 
