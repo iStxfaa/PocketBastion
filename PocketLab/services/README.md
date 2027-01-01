@@ -98,8 +98,8 @@ Smartly fixes and restarts down or broken services that their own service wont d
 
 Ensures KnopDroid's and SSHD's process are working correctly permanently.
 
-* [**_KnopDroid Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/knopdroid)_
-* [**_SSHD Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)_
+* [**_KnopDroid Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/knopdroid)
+* [**_SSHD Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)
 
 <br />
 
