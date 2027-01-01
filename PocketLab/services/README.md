@@ -62,7 +62,7 @@ for svc in vpn healthchecks knopdroid sshd; do
   ln -sfn "$LOG_DIR/$svc" "$dir/logs"
 done
 
-# Enable only one remote-access service ("knopdroid" [RECOMMENDED] or "sshd")
+# Enable only one permanent remote-access service ("knopdroid" [RECOMMENDED] or "sshd")
 ENABLE_REMOTE="knopdroid"
 case "$ENABLE_REMOTE" in
   knopdroid)
