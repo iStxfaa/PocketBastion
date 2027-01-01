@@ -13,7 +13,7 @@ Turn an Android phone into a pocket Linux desktop with Termux, Termux:X11 and a 
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
-    - [Termux:X11](#termux-x11)
+    - [Termux:X11](#x11)
     - [Launcher](#launcher)
   + [Packages](#packages)
     - [Updating](#updating)
@@ -42,8 +42,8 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 ## Prerequisites
 
 > [!IMPORTANT]
-> [Termux:X11](https://github.com/termux/termux-x11/) installed from the same source as Termux. <br />
-> Battery optimization set to "unrestricted" for the Termux:X11 Application too.
+> [Termux:X11](https://github.com/termux/termux-x11/) downloded. <br />
+> Ensure battery optimization set to "unrestricted" and enabled background usage for the Termux:X11 Application too.
 
 <br />
 
@@ -51,9 +51,11 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 ### Setup
 
-#### Termux X11
+#### X11
 
 * _Install the previously downloaded `termux-x11-default-release.apk` then open it once._
+* Turn background usage set to "enabled" from the Termux:X11 application settings, to prevent process killings.
+* Turn battery optimization set to "unrestricted" from the Termux:X11 application settings, to prevent process killings.
 
 #### Launcher
 
