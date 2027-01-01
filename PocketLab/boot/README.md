@@ -8,14 +8,21 @@ Termux:Boot triggers the startup once. [runit](https://wiki.termux.com/wiki/Term
 
 ## Table of Contents
 
-* [Suggestions](#suggestions)
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
   + [Installing](#installing)
-* [Troubleshoot](#troubleshoot)
+* [Checks](#checks)
+* [Troubleshooting](#troubleshooting)
 
 ---
+
+<br />
+
+## Prerequisites
+
+> [!IMPORTANT]
+> [PocketDroid](https://github.com/iStxfaa/PocketDroid/) setted.
 
 <br />
 
@@ -37,7 +44,33 @@ chmod u+x /data/data/com.termux/files/home/.termux/boot/pocketdeck
 
 ```bash
 install -Dm700 startup /data/data/com.termux/files/home/.termux/boot/startup
+```
+
+<br />
+
+## Checks
+
+After booting at least once, you can check the logs
+
+```bash
 cat /data/data/com.termux/files/home/.termux/latest-boot.log
 ```
+
+or
+
+```bash
+ls /data/data/com.termux/files/usr/var/log/boot/
+cat /data/data/com.termux/files/usr/var/log/boot/latest.log
+```
+
+<br />
+
+## Troubleshooting
+
+**start-services.sh failed**
+```bash
+pkg install termux-services
+```
+
 
 <br /> <p align="right">(<a href="#pocketlab-boot-top">&uarr; Back to top</a>)</p>
