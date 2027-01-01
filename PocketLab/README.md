@@ -19,7 +19,6 @@ A guide to self-hosting a tiny, resilient home lab node on Android with Termux. 
 * [Requirements](#requirements)
   + [Setup](#setup)
     - [Termux:Boot](#termux-boot)
-  + [Boot](#boot)
   + [Packages](#packages)
     - [Updating](#updating)
     - [Installing](#installing)
@@ -59,7 +58,8 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 ## Prerequisites
 
 > [!IMPORTANT]
-> [Boot Guide](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) completed. <br />
+> [PocketDroid](https://github.com/iStxfaa/PocketDroid/) succesfully set up. <br />
+> [Startup Script](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) to ensure proper services starting. <br />
 > Ensure battery optimization set to "unrestricted" for the Termux:Boot Application too.
 
 <br />
@@ -70,32 +70,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 
 #### Termux Boot
 
-* Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once.
-
-<br />
-
-### Boot
-
-One script starts every enabled service after a reboot _(`~/.termux/boot/services`)_
-
-```bash
-set -euo pipefail
-
-BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot"
-BOOT_DIR="/data/data/com.termux/files/home/.termux/boot"
-mkdir -p "$BOOT_DIR"
-
-# Core boot scripts
-for script in vpn healthchecks; do
-  curl -fSLo "$BOOT_DIR/$script" "$BASE_URL/$script"
-  chmod u+x "$BOOT_DIR/$script"
-done
-
-# Remote access — set to "knopdroid" [RECOMMENDED] or "sshd"
-REMOTE_ACCESS="knopdroid"
-curl -fSLo "$BOOT_DIR/$REMOTE_ACCESS" "$BASE_URL/$REMOTE_ACCESS"
-chmod u+x "$BOOT_DIR/$REMOTE_ACCESS"
-```
+* Follow the [**PocketLab's Boot guide**](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) entirely.
 
 <br />
 
