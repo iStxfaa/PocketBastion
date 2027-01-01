@@ -38,8 +38,6 @@ curl -fSLo /data/data/com.termux/files/home/.termux/boot/pocketdeck https://gith
 chmod u+x /data/data/com.termux/files/home/.termux/boot/pocketdeck
 ```
 
-<br />
-
 ### Installing
 
 ```bash
