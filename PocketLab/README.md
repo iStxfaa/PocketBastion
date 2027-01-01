@@ -60,7 +60,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](https://g
 > [!IMPORTANT]
 > [PocketDroid](https://github.com/iStxfaa/PocketDroid/) succesfully set up. <br />
 > [Startup Script](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) to ensure proper services starting. <br />
-> Ensure battery optimization set to "unrestricted" for the Termux:Boot Application too.
+> Ensure battery optimization set to "unrestricted" and enabled background usage for the Termux:Boot Application too.
 
 <br />
 
