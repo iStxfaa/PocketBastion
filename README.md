@@ -73,7 +73,7 @@ Distributed under the GNU General Public License v3.0. See [`LICENSE`](LICENSE) 
 > [!IMPORTANT]
 > Android 7+ (arm64 device recommended). <br />
 > "Disable child process restrictions" enabled from Developer Options _(you may want to check #troubleshooting)_. <br />
-> [Termux](https://termux.dev/) from [GitHub](https://github.com/termux/termux-app/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux/) _(**NO** Play Store)_.  <br />
+> [Termux](https://termux.dev/) downloaded and installed from either [GitHub](https://github.com/termux/termux-app/) [RECOMMENDED] or [F-Droid](https://f-droid.org/packages/com.termux/) _(**NO** Play Store)_.  <br />
 > Battery optimization set to "unrestricted" and allowed background running for the Termux application. <br />
 > A lot of patience.
 
