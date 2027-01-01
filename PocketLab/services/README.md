@@ -11,6 +11,7 @@
 * [Prerequisites](#prerequisites)
 * [Requirements](#requirements)
   + [Setup](#setup)
+* [Services](#services)
 * [Checks](#checks)
 * [Troubleshooting](#troubleshooting)
 
@@ -78,6 +79,27 @@ case "$ENABLE_REMOTE" in
     ;;
 esac
 ```
+
+<br />
+
+## Services
+
+### VPN Bundle
+
+* [**_VPN Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/vpn)
+
+### Health Checks Bundle
+
+Smartly fixes and restarts down or broken services that their own service wont detect.
+
+* [**_Health Checks Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/healthchecks)
+
+### Remote Access Bundle
+
+Ensures KnopDroid's and SSHD's process are working correctly permanently.
+
+* [**_KnopDroid Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/knopdroid)_
+* [**_SSHD Service Files_**](https://github.com/iStxfaa/PocketDroid/tree/main/PocketLab/services/sshd)_
 
 <br />
 
