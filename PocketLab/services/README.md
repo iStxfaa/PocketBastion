@@ -23,49 +23,75 @@
 
 > [!IMPORTANT]
 > [PocketDroid](https://github.com/iStxfaa/PocketDroid/) succesfully set up. <br />
-> [Startup Script](https://github.com/iStxfaa/PocketDroid/blob/main/PocketLab/boot/) to ensure proper services starting.
+> Ensure [`termux-services`](https://wiki.termux.com/wiki/Termux-services) is actually installed and operable.
 
 <br />
 
 ## Requirements
 
-Install the previously downloaded `termux-boot-app_vX.Y.Z+github.debug.apk` _(GitHub)_ or `com.termux.boot_X.apk` _(F-Droid)_ then open it once. <br />
-Turn battery optimization set to "unrestricted" from the Termux:Boot application settings, to prevent process killings.
+Termux-services has to be installed and working properly.
 
 ### Setup
 
-* _Get and install the [**Boot Startup Script**](https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot/startup)_
+* _Get and install the [**Service Bundles**](https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services/)_
 
 ```bash
 set -euo pipefail
 
-mkdir -p "/data/data/com.termux/files/home/.termux/boot/"
-curl -fSLo "/data/data/com.termux/files/home/.termux/boot/startup" "https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/boot/startup"
-chmod 700 "/data/data/com.termux/files/home/.termux/boot/startup"
+BASE_URL="https://raw.githubusercontent.com/iStxfaa/PocketDroid/main/PocketLab/services"
+SV_DIR="/data/data/com.termux/files/usr/var/service"
+LOG_DIR="/data/data/com.termux/files/usr/var/log/sv"
+
+# Install all four service bundles
+for svc in vpn healthchecks knopdroid sshd; do
+  dir="$SV_DIR/$svc"
+  mkdir -p "$dir/log" "$LOG_DIR/$svc"
+
+  curl -fSLo "$dir/.env.example" "$BASE_URL/$svc/.env.example"
+  [ -f "$dir/.env" ] || cp "$dir/.env.example" "$dir/.env"
+
+  for file in run finish; do
+    curl -fSLo "$dir/$file" "$BASE_URL/$svc/$file"
+    chmod u+x "$dir/$file"
+  done
+
+  ln -sf "$PREFIX/share/termux-services/svlogger" "$dir/log/run"
+  ln -sfn "$LOG_DIR/$svc" "$dir/logs"
+done
+
+# Enable only one remote-access service ("knopdroid" [RECOMMENDED] or "sshd")
+ENABLE_REMOTE="knopdroid"
+case "$ENABLE_REMOTE" in
+  knopdroid)
+    sv-enable knopdroid
+    sv down sshd 2>/dev/null || true
+    ;;
+  sshd)
+    sv-enable sshd
+    sv down knopdroid 2>/dev/null || true
+    ;;
+  *)
+    echo "Invalid ENABLE_REMOTE: $ENABLE_REMOTE" >&2
+    exit 1
+    ;;
+esac
 ```
 
 <br />
 
 ## Checks
 
-After booting at least once, you can check the logs
-
+Check 
 ```bash
-cat "/data/data/com.termux/files/home/.termux/latest-boot.log"
-```
-
-or
-
-```bash
-ls "/data/data/com.termux/files/usr/var/log/boot/"
-cat "/data/data/com.termux/files/usr/var/log/boot/latest.log"
+ls -R "/data/data/com.termux/files/usr/var/service/"
+sv status vpn healthchecks knopdroid # or sshd
 ```
 
 <br />
 
 ## Troubleshooting
 
-**start-services.sh failed**
+**sv: command not found**
 ```bash
 pkg install termux-services
 ```
